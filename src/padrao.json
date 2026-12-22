@@ -1,0 +1,39 @@
+{
+ "rems": {
+  "pf": {
+   "nome": "",
+   "doc": "",
+   "cep": "",
+   "end": "",
+   "bairro": "",
+   "cid": ""
+  },
+  "pj": {
+   "nome": "",
+   "doc": "",
+   "cep": "",
+   "end": "",
+   "bairro": "",
+   "cid": ""
+  }
+ },
+ "transp": [
+  "ÁGUIA BRANCA",
+  "GOLLOG",
+  "NOVO HORIZONTE",
+  "ROBERTO TRANSPORTES",
+  "AZUL CARGO",
+  "GUANABARA",
+  "CIDADE SOL",
+  "ROTA TRANSPORTES",
+  "GONTIJO",
+  "SEDEX",
+  "PAC"
+ ],
+ "filiais": [],
+ "clientes": [],
+ "empresa": "IL PRODS ESTÉTICS",
+ "portador": [],
+ "entregadora": "",
+ "formato": "a4"
+}

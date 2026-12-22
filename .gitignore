@@ -1,0 +1,4 @@
+*.json
+!src/padrao.json
+*.pdf
+*.wps
