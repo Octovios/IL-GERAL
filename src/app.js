@@ -1,8 +1,8 @@
 const LOGO='/*LOGO*/';
 const PADRAO=/*PADRAO*/;
 const $=i=>document.getElementById(i);
-const CAMPOS=['doc','vol','envio','nome','end','cep','cid','rem','faixa','ref','tel','casa'];
-const CADASTRO=['nome','doc','end','cep','cid','envio','rem','tel','casa'];
+const CAMPOS=['doc','vol','envio','nome','end','cep','cid','rem','faixa','ref','tel'];
+const CADASTRO=['nome','doc','end','cep','cid','envio','rem','tel'];
 const CHAVE='etiquetas-il';
 
 // ---------- memória ----------
@@ -65,17 +65,16 @@ const cepFormatado=s=>{const n=String(s||'').replace(/\D/g,'');return n.length==
 // ---------- fila de etiquetas ----------
 let lista=[],atual=0,modo='etq';
 // tipo: "envio" (transportadora ou Correios), "apoio" (casa de apoio) ou "retirada". Os dois últimos não têm DC-e nem remetente.
-const nova=o=>({tipo:'envio',tel:'',casa:'',nome:'',doc:'',end:'',cep:'',cid:'',envio:'',rem:'pf',vol:1,faixa:'',ref:'',mascara:'',prot:'',filial:'',salvo:false,impressa:false,...o});
+const nova=o=>({tipo:'envio',tel:'',nome:'',doc:'',end:'',cep:'',cid:'',envio:'',rem:'pf',vol:1,faixa:'',ref:'',mascara:'',prot:'',filial:'',salvo:false,impressa:false,...o});
 // Cliente salvo: "tipo" é a forma de envio usada por último.
 const pessoa=c=>({tipo:TIPOS.includes(c.tipo)?c.tipo:'envio',...ficha(c),rem:c.rem||'pf'});
-const vazia=e=>!e.impressa&&!['nome','doc','end','cep','cid','tel','casa'].some(k=>e[k]);
+const vazia=e=>!e.impressa&&!['nome','doc','end','cep','cid','tel'].some(k=>e[k]);
 function telFormatado(s){
   let n=String(s||'').replace(/\D/g,'');
   if(n.length>11&&n.startsWith('55'))n=n.slice(2);
   if((n.length==11||n.length==12)&&n[0]=='0')n=n.slice(1);
   return n.length==10||n.length==11?`(${n.slice(0,2)}) ${n.slice(2,-4)}-${n.slice(-4)}`:String(s||'').trim();
 }
-const casaDe=e=>(e.casa.trim().replace(/^casa de apoio\s*/i,'')||cidade(e.cid).replace(/\s*-\s*[A-Z]{2}$/,'')).trim();
 function situacao(e){
   if(e.tipo!='envio')return['',e.tipo=='apoio'&&/^\(\d\d\) 9\d{3}-/.test(telFormatado(e.tel))?'Confira o telefone: se for celular, falta um 9 depois do DDD.':''];
   if(!limpo(e.doc))return['ruim',e.mascara?`Cole o CPF completo. Na DC-e: ${e.mascara}`:'Falta o CPF ou CNPJ.'];
@@ -145,7 +144,7 @@ function acharSalvo(c){
 }
 // Junta os dados novos ao cadastro que já existe; campo vazio não apaga o que estava salvo.
 function salvarCliente(c){
-  c=pessoa({...c,nome:c.nome.trim(),doc:docFormatado(c.doc),cid:cidade(c.cid),cep:cepFormatado(c.cep),tel:telFormatado(c.tel),casa:(c.casa||'').trim()});
+  c=pessoa({...c,nome:c.nome.trim(),doc:docFormatado(c.doc),cid:cidade(c.cid),cep:cepFormatado(c.cep),tel:telFormatado(c.tel)});
   const x=acharSalvo(c);
   if(!x){D.clientes.unshift(c);return'novo'}
   for(const k in c)if(c[k])x[k]=c[k];
@@ -186,7 +185,7 @@ function completar(e){
   const f=acha(D.filiais);
   if(f)return{...deFilial(f),mascara:e.mascara,prot:e.prot};
   const c=acha(D.clientes);
-  return nova(c?{...e,doc:c.doc,envio:c.envio,tel:c.tel||'',casa:c.casa||'',salvo:true}:e);
+  return nova(c?{...e,doc:c.doc,envio:c.envio,tel:c.tel||'',salvo:true}:e);
 }
 async function lerPdf(f){
   const tarefa=pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,verbosity:0});
@@ -251,7 +250,7 @@ function folhaSimples(e,v){
   t.append(logo(),um(D.empresa),el('p','Cliente: '+e.nome));
   if(e.tipo=='apoio'){
     const tel=um(telFormatado(e.tel));tel.classList.add('tel');
-    t.append(um('Cidade: '+cidade(e.cid)),tel,el('p','Envio: casa de apoio '+casaDe(e)));
+    t.append(um('Cidade: '+cidade(e.cid)),tel,el('p','Envio: casa de apoio'));
   }else t.append(um('Envio: retirada'));
   if(n>1)t.append(el('p',`VOL ${v}/${n}`,'vol'));
   f.append(t);return f;
@@ -373,7 +372,6 @@ function desenhar(){
   $('previa').replaceChildren(f);if(!$('envio_aba').hidden)ajustar(f);
   $('filiais').replaceChildren(...D.filiais.map(x=>botao(x.filial,()=>incluir([deFilial(x)]),e.filial==x.filial)));
   $('salvarcliente').hidden=!!e.filial;
-  $('casa').placeholder=casaDe({...e,casa:''}).toUpperCase()||'Igual à cidade';
   $('envios').replaceChildren(...D.transp.map(n=>botao(n,()=>definir('envio',n),simples(n)==simples(e.envio))));
   if(e.envio.trim()&&!D.transp.some(n=>simples(n)==simples(e.envio)))$('envios').append(botao(`Salvar "${e.envio.trim()}" como atalho`,()=>{D.transp.push(e.envio.trim().toUpperCase());guardar();desenhar()}));
   $('fila').replaceChildren(...(lista.length<2?[]:lista.map((x,i)=>botao((x.impressa?'✓ ':pendencias(x).length?'! ':'')+(x.filial||x.nome||'Em branco')+(inteiro(x.vol,1)>1?` (${inteiro(x.vol,1)})`:''),()=>abrir(i),i==atual))));
@@ -426,7 +424,7 @@ function buscar(q,max,tipo){
   const s=simples(q),n=String(q).replace(/[^\dA-Za-z]/g,''),num=/^\d{3,}$/.test(n),r=[];
   for(const c of D.clientes){
     if(tipo&&pessoa(c).tipo!=tipo)continue;
-    if(!s||simples(c.nome+' '+c.cid+' '+(c.casa||'')).includes(s)||(num&&(limpo(c.doc).includes(n)||String(c.tel||'').replace(/\D/g,'').includes(n))))r.push(c);
+    if(!s||simples(c.nome+' '+c.cid).includes(s)||(num&&(limpo(c.doc).includes(n)||String(c.tel||'').replace(/\D/g,'').includes(n))))r.push(c);
     if(r.length>=max)break;
   }
   return r;
@@ -563,14 +561,14 @@ function telaClientes(){
   $('c_clientes').replaceChildren(...l.slice(0,mostrar).map(c=>{
     const t=pessoa(c).tipo,x=el('article',null,'ficha'),b=el('div');
     x.append(el('span',NOMES[t],'selo '+t),el('h3',c.nome));
-    for(const s of[c.doc&&`${rotulo(c.doc)}: ${c.doc}`,c.tel,c.end,[c.cep&&'CEP '+c.cep,cidade(c.cid)].filter(Boolean).join(' · '),t=='apoio'?'Casa de apoio '+casaDe({casa:c.casa||'',cid:c.cid||''}):c.envio&&'Envio: '+c.envio])if(s)x.append(el('p',s));
+    for(const s of[c.doc&&`${rotulo(c.doc)}: ${c.doc}`,c.tel,c.end,[c.cep&&'CEP '+c.cep,cidade(c.cid)].filter(Boolean).join(' · '),t!='apoio'&&c.envio&&'Envio: '+c.envio])if(s)x.append(el('p',s));
     b.append(botao('Fazer etiqueta',()=>{trocarAba(t);incluir([deCliente(c)])}),botao('Editar',()=>editarCliente(c)),botao('Excluir',()=>excluir(D.clientes,c,c.nome,telaClientes)));
     for(const k of b.children)k.setAttribute('aria-label',`${k.textContent}: ${c.nome}`);
     x.append(b);return x}));
   if(!l.length)$('c_clientes').append(el('p',D.clientes.length?'Nenhum cliente encontrado. Tente outro nome ou filtro.':'Nenhum cliente salvo ainda. Cadastre um, importe a lista do site da DC-e ou imprima uma etiqueta: o cliente é salvo sozinho.','vazio'));
   $('c_mais').hidden=l.length<=mostrar;
 }
-const K=['tipo','nome','tel','doc','cid','cep','end','envio','casa'];
+const K=['tipo','nome','tel','doc','cid','cep','end','envio'];
 let editando=null;
 function editarCliente(c){
   editando=c;const o=c?pessoa(c):pessoa({tipo:filtro});
