@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<!-- A página não pode enviar dados: connect-src e form-action bloqueados. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<!-- A página só pode se conectar aos endereços de connect-src. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src /*CONEXAO*/; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#141414">
@@ -14,6 +14,14 @@
 <style>/*ESTILO*/</style>
 </head>
 <body>
+<section id="entrada" hidden><div><img id="n_marca" alt="IL Produtos Estéticos"><h1 id="n_t"></h1><p id="n_s"></p>
+<form id="n_form" novalidate>
+<label id="n_l_nome">Seu nome<input id="n_nome" autocomplete="name" maxlength="60"></label>
+<label>E-mail<input id="n_email" type="email" autocomplete="username"></label>
+<label>Senha<input id="n_senha" type="password" aria-describedby="n_dica n_msg"></label><p id="n_dica" class="nota">Pelo menos 10 caracteres. Não repita a senha de outro site.</p>
+<button class="sim" id="n_ir"></button><div class="acoes"><button type="button" id="n_troca"></button><button type="button" id="n_esqueci">Esqueci a senha</button></div></form>
+<div id="n_espera" class="acoes"><button type="button" class="sim" id="n_ver">Já confirmei</button><button type="button" id="n_reenviar">Enviar de novo</button><button type="button" id="n_sair">Sair</button></div>
+<p id="n_msg" role="alert"></p></div></section>
 <aside><img id="marca" alt="IL Produtos Estéticos">
 <nav id="abas" aria-label="Seções">
 <button type="button" data-aba="envio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Rodoviária, avião, Correios</button>
@@ -23,6 +31,7 @@
 <button type="button" data-aba="clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M16 3.5a4 4 0 0 1 0 7.2M18 15c2.5.8 4 3 4 6"/></svg>Clientes</button>
 <button type="button" data-aba="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Ajustes</button>
 </nav>
+<p id="sinc" role="status" hidden></p>
 <button type="button" id="copiastatus"></button>
 </aside>
 <main>
@@ -84,7 +93,9 @@
 </div>
 
 <div id="ajustes_aba" class="cad" hidden>
-<section><h2>Cópia de segurança</h2><p class="nota">Os cadastros ficam só neste navegador, neste computador. Se alguém limpar os dados do navegador, eles somem: salve uma cópia toda semana. O mesmo arquivo leva os cadastros para outro computador.</p>
+<section id="conta" hidden><h2>Sua conta</h2><p id="quem"></p><div class="acoes"><button type="button" id="sair">Sair da conta</button><button type="button" id="trocarsenha">Trocar senha</button></div>
+<div id="contas" hidden><h2>Pedidos de acesso</h2><div id="a_ped"></div><h2 style="margin-top:18px">Quem tem acesso</h2><div id="a_ok"></div></div></section>
+<section><h2>Cópia de segurança</h2><p class="nota" id="notacopia">Os cadastros ficam só neste navegador, neste computador. Se alguém limpar os dados do navegador, eles somem: salve uma cópia toda semana. O mesmo arquivo leva os cadastros para outro computador.</p>
 <div class="acoes"><button type="button" class="sim" id="copia">Salvar cópia</button><label class="botao"><input type="file" id="arqcopia" accept=".json,application/json">Carregar cópia</label></div></section>
 <section><h2>Filiais por transportadora</h2><p class="nota">Para mudar uma filial, clique em Editar, altere os dados e use "Salvar como filial".</p><div id="c_filiais"></div></section>
 <section><h2>Atalhos de envio</h2><div id="c_transp"></div><form id="c_novat" class="linha" style="border:0"><input id="c_nomet" placeholder="Nova transportadora" aria-label="Nova transportadora"><button>Adicionar</button></form></section>
@@ -116,6 +127,7 @@
 <div id="impressao"></div>
 <script>/*PDFJS*/</script>
 <script>/*WORKER*/</script>
+<script>/*FIREBASE*/</script>
 <script>
 {
 /*APP*/

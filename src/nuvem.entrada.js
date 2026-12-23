@@ -1,0 +1,5 @@
+// Só o que o sistema usa do Firebase. Gera firebase.min.js (veja o README).
+import{initializeApp}from'firebase/app';
+import{initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,updateProfile,sendEmailVerification,sendPasswordResetEmail,signOut,connectAuthEmulator}from'firebase/auth';
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,getDoc,setDoc,deleteDoc,writeBatch,onSnapshot,deleteField,FieldPath,serverTimestamp,waitForPendingWrites,terminate,clearIndexedDbPersistence,connectFirestoreEmulator}from'firebase/firestore';
+window.FB={initializeApp,initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,updateProfile,sendEmailVerification,sendPasswordResetEmail,signOut,connectAuthEmulator,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,getDoc,setDoc,deleteDoc,writeBatch,onSnapshot,deleteField,FieldPath,serverTimestamp,waitForPendingWrites,terminate,clearIndexedDbPersistence,connectFirestoreEmulator};

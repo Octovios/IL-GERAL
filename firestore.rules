@@ -1,0 +1,38 @@
+rules_version = '2';
+// Regras do servidor. Troque EMAIL_DO_GESTOR pelo e-mail (minúsculo) de quem autoriza as contas.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function logado() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    function gestor() { return logado() && request.auth.token.email == 'EMAIL_DO_GESTOR'; }
+    function liberado() {
+      return gestor() || (logado() && exists(/databases/$(db)/documents/acesso/$(request.auth.uid)));
+    }
+    function pessoaValida() {
+      return request.resource.data.keys().hasOnly(['nome', 'email', 'em'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 60
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.em == request.time;
+    }
+    match /cadastros/{nome} {
+      allow read: if liberado();
+      allow create, update: if liberado()
+        && nome.matches('^(clientes-([0-9]|1[0-5])|filiais|portador|geral)$')
+        && request.resource.data.keys().hasOnly(['itens']) && request.resource.data.itens is map;
+    }
+    match /acesso/{uid} {
+      allow get: if gestor() || (logado() && request.auth.uid == uid);
+      allow list, delete: if gestor();
+      allow create: if gestor() && pessoaValida();
+    }
+    match /pedidos/{uid} {
+      allow get: if gestor() || (logado() && request.auth.uid == uid);
+      allow list, delete: if gestor();
+      allow create: if logado() && request.auth.uid == uid && pessoaValida()
+        && request.resource.data.email == request.auth.token.email;
+    }
+    match /gestor/{x} { allow get: if gestor(); }
+  }
+}

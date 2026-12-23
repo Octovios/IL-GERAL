@@ -1,5 +1,7 @@
 const LOGO='/*LOGO*/';
 const PADRAO=/*PADRAO*/;
+// Configuração do Firebase; null = sem login, tudo só neste navegador.
+const NUVEM=/*NUVEM*/;
 const $=i=>document.getElementById(i);
 const CAMPOS=['doc','vol','envio','nome','end','cep','cid','rem','faixa','ref','tel'];
 const CADASTRO=['nome','doc','end','cep','cid','envio','rem','tel'];
@@ -15,7 +17,7 @@ function carregar(bruto){
   for(const k of['filiais','clientes','transp','portador','apoio'])if(!Array.isArray(n[k]))n[k]=[];
   D=n;
 }
-{
+if(!NUVEM){
   let s=null;
   try{s=localStorage.getItem(CHAVE);if(s)carregar(s)}
   // Se o conteúdo estiver danificado, guarda uma cópia em vez de gravar por cima.
@@ -23,6 +25,7 @@ function carregar(bruto){
 }
 let persistiu=false;
 function guardar(){
+  if(NUVEM)return guardarNaConta();
   try{localStorage.setItem(CHAVE,JSON.stringify(D))}
   catch{$('erro').textContent='Este navegador não está deixando salvar os cadastros. Use "Salvar cópia" em Ajustes.';return false}
   // Pede ao navegador para não apagar estes dados quando faltar espaço.
@@ -31,7 +34,7 @@ function guardar(){
 }
 // Outra janela do sistema salvou algo: recarrega para uma não apagar o que a outra gravou.
 addEventListener('storage',e=>{
-  if(e.key!=CHAVE||!e.newValue)return;
+  if(NUVEM||e.key!=CHAVE||!e.newValue)return;
   try{carregar(e.newValue)}catch{return}
   juntarApoio();
   if(!$('clientes_aba').hidden)telaClientes();else if(!$('ajustes_aba').hidden)ajustes();else if(!$('portador_aba').hidden)linhasPortador();else desenhar();
@@ -223,6 +226,7 @@ function avisar(texto,acao,fn){
 }
 function excluir(l,x,nome,depois){
   const i=l.indexOf(x);if(i<0)return;
+  if(NUVEM)marcarExcluido(l,x);
   l.splice(i,1);guardar();depois();
   avisar(`${nome} foi excluído.`,'Desfazer',()=>{l.splice(Math.min(i,l.length),0,x);guardar();depois()});
 }
@@ -463,7 +467,7 @@ $('salvarfilial').onclick=async()=>{
   if(!n)return;
   const i=D.filiais.findIndex(f=>mesmo(f.filial,n)),f={filial:n,...ficha({...e,doc:docFormatado(e.doc),cep:cepFormatado(e.cep)})};
   if(i>=0&&!mesmo(n,e.filial)&&!await perguntar({titulo:`Já existe a filial ${n}`,texto:'Quer substituir os dados dela por estes?',sim:'Substituir',nao:'Cancelar'}))return;
-  i<0?D.filiais.push(f):D.filiais[i]=f;
+  i<0?D.filiais.push(f):Object.assign(D.filiais[i],f);
   e.filial=n;e.salvo=true;if(guardar())avisar(`Filial ${n} salva.`);desenhar();
 };
 $('arquivo').onchange=async e=>{const a=[...e.target.files];e.target.value='';await receber(a)};
@@ -609,8 +613,8 @@ function ajustes(){
 $('c_busca').oninput=()=>{mostrar=60;telaClientes()};
 $('c_novat').onsubmit=e=>{e.preventDefault();const n=$('c_nomet').value.trim().toUpperCase();if(n&&!D.transp.some(t=>simples(t)==simples(n)))D.transp.push(n);$('c_nomet').value='';guardar();ajustes();$('c_nomet').focus()};
 $('copia').onclick=()=>{
-  const d=new Date,a=el('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({tipo:CHAVE,...D},null,1)],{type:'application/json'}));
+  const d=new Date,a=el('a'),{clientes,filiais,portador}=D,semId=l=>l.map(({id,em,o,...x})=>x);
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({tipo:CHAVE,...D,clientes:semId(clientes),filiais:semId(filiais),portador:semId(portador)},null,1)],{type:'application/json'}));
   a.download=`cadastros-etiquetas-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);try{localStorage.setItem(CHAVE+'-copia',Date.now())}catch{}
   estadoCopia();avisar('Cópia salva na pasta de downloads.');
@@ -620,24 +624,37 @@ function estadoCopia(){
   let q=0;try{q=+localStorage.getItem(CHAVE+'-copia')||0}catch{}
   const d=q?Math.floor((new Date().setHours(0,0,0,0)-new Date(q).setHours(0,0,0,0))/864e5):-1,tem=D.clientes.length+D.filiais.length>0;
   $('copiastatus').textContent=d<0?'Nenhuma cópia de segurança salva. Clique para salvar.':`Última cópia: ${d<1?'hoje':d==1?'ontem':`há ${d} dias`}. Clique para salvar outra.`;
-  $('copiastatus').classList.toggle('velha',tem&&(d<0||d>7));
+  $('copiastatus').classList.toggle('velha',tem&&(NUVEM?d>45:d<0||d>7));
 }
 $('copiastatus').onclick=()=>$('copia').click();
-// Carregar uma cópia junta os cadastros: o que vem do arquivo prevalece e nada é apagado.
+// Junta outros cadastros aos atuais sem apagar nada. Quando os dois têm o mesmo campo, "vale" diz se fica o que chega.
+function juntarCadastros(n,vale){
+  const txt=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,String(v??'')])),arr=x=>Array.isArray(x)?x:[];
+  const por=(x,y)=>{for(const k in y)if(y[k]&&(vale||!x[k]))x[k]=y[k]};
+  const nc=c=>simples(c.nome+'|'+cidade(c.cid)),docs=new Map,nomes=new Map,novos=[];
+  const anotar=c=>{if(limpo(c.doc))docs.set(limpo(c.doc),c);const x=nomes.get(nc(c));if(!x||x.doc)nomes.set(nc(c),c)};
+  D.clientes.forEach(anotar);
+  const apoio=arr(n.apoio).map(txt).map(c=>({...c,tipo:'apoio'}));
+  for(const o of[...arr(n.clientes).map(txt),...apoio]){
+    if(!o.nome)continue;
+    const c=pessoa(o),m=nomes.get(nc(c)),x=docs.get(limpo(c.doc))||(m&&!(limpo(m.doc)&&limpo(c.doc))?m:null);
+    if(x)por(x,c);else{novos.push(c);anotar(c)}
+  }
+  D.clientes.unshift(...novos);
+  for(const o of arr(n.filiais).map(txt)){
+    const f={filial:o.filial||o.cid||'Filial',...ficha(o)},x=D.filiais.find(y=>mesmo(y.filial,f.filial));
+    x?por(x,f):D.filiais.push(f);
+  }
+  for(const t of arr(n.transp).map(String))if(!D.transp.some(x=>mesmo(x,t)))D.transp.push(t);
+  for(const b of arr(n.portador).map(txt))if(!D.portador.some(x=>mesmo(x.nome,b.nome)))D.portador.push({nome:b.nome||'',qtd:0});
+  for(const k in D.rems)if(n.rems?.[k])por(D.rems[k],Object.fromEntries(Object.keys(D.rems[k]).map(c=>[c,txt(n.rems[k])[c]||''])));
+  if(typeof n.entregadora=='string'&&n.entregadora&&(vale||!D.entregadora))$('entregadora').value=D.entregadora=n.entregadora;
+}
 $('arqcopia').onchange=async ev=>{
   const f=ev.target.files[0];if(!f)return;
   try{
     const n=JSON.parse(await f.text());if(n.tipo!=CHAVE)throw 0;
-    const txt=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,String(v??'')])),arr=x=>Array.isArray(x)?x:[];
-    const cs=arr(n.clientes).map(txt).filter(c=>c.nome).map(pessoa),fi=arr(n.filiais).map(txt).map(x=>({filial:x.filial||x.cid||'Filial',...ficha(x)}));
-    const ids=c=>limpo(c.doc)||simples(c.nome+'|'+cidade(c.cid)),vem=new Set(cs.map(ids));
-    D.clientes=[...cs,...D.clientes.filter(c=>!vem.has(ids(c)))];
-    D.filiais=[...fi,...D.filiais.filter(c=>!fi.some(x=>simples(x.filial)==simples(c.filial)))];
-    D.apoio=arr(n.apoio).map(txt);juntarApoio();
-    for(const t of arr(n.transp).map(String))if(!D.transp.some(x=>simples(x)==simples(t)))D.transp.push(t);
-    for(const b of arr(n.portador).map(txt))if(!D.portador.some(x=>simples(x.nome)==simples(b.nome)))D.portador.push({nome:b.nome||'',qtd:0});
-    for(const k in D.rems)if(n.rems?.[k])for(const[c,v]of Object.entries(txt(n.rems[k])))if(v.trim())D.rems[k][c]=v; // campo vazio na cópia não apaga o que já existe
-    if(typeof n.entregadora=='string'&&n.entregadora)$('entregadora').value=D.entregadora=n.entregadora;
+    juntarCadastros(n,true);
     if(guardar())avisar(`Cadastros carregados: ${D.clientes.length} clientes e ${D.filiais.length} filiais.`);$('erro').textContent='';
     ajustes();desenhar();$('inicio').hidden=temRemetente();estadoCopia();
   }catch{$('erro').textContent=`${f.name}: este arquivo não é uma cópia dos cadastros.`}
@@ -670,7 +687,7 @@ function trocarAba(a){
 }
 for(const b of $('abas').children)b.onclick=()=>trocarAba(b.dataset.aba);
 addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='p'){e.preventDefault();if(document.querySelector('dialog[open]'))return;if(!$('envio_aba').hidden)imprimir(aImprimir());else if(!$('portador_aba').hidden)imprimirPortador()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='p'){e.preventDefault();if(document.querySelector('dialog[open]')||document.body.classList.contains('fora'))return;if(!$('envio_aba').hidden)imprimir(aImprimir());else if(!$('portador_aba').hidden)imprimirPortador()}
 });
 // Onda no ponto do clique. Fica fora quando a pessoa pede menos movimento no sistema.
 addEventListener('pointerdown',e=>{
@@ -680,7 +697,9 @@ addEventListener('pointerdown',e=>{
   o.style.cssText=`width:${t}px;height:${t}px;left:${e.clientX-q.left-t/2}px;top:${e.clientY-q.top-t/2}px`;
   b.append(o);setTimeout(()=>o.remove(),450);
 });
-$('marca').src=LOGO;
-juntarApoio();estadoCopia();trocarAba('envio');
+/*CODIGO_NUVEM*/
+$('marca').src=$('n_marca').src=LOGO;
+estadoCopia();
+if(NUVEM)iniciarConta();else{juntarApoio();trocarAba('envio')}
 if(location.protocol=='https:'||location.hostname=='localhost'||location.hostname=='127.0.0.1')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 
