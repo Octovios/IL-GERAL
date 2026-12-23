@@ -2,113 +2,39 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
+<!-- A página não pode enviar dados: connect-src e form-action bloqueados. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#141414">
 <title>Etiquetas IL</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
 <style id="papel">@page{size:100mm 150mm;margin:0}</style>
-<style>
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:#e9e7e4;color:#111;font:16px/1.4 "Segoe UI",Calibri,Arial,sans-serif}
-header{background:#111;color:#fff}
-header div{max-width:1200px;margin:auto;padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end}
-h1{font-size:22px;margin:0 0 12px}h2{font-size:18px;margin:0 0 8px}
-nav{display:flex;flex-wrap:wrap;gap:4px}
-nav button{background:none;color:#fff;border:0;border-radius:8px 8px 0 0;padding:10px 18px}
-nav button[aria-pressed=true]{background:#e9e7e4;color:#111;font-weight:700}
-main{max-width:1200px;margin:auto;padding:20px}
-.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;align-items:start}
-.lado{position:sticky;top:16px}
-#solte{display:block;border:2px dashed #111;border-radius:8px;background:#fff;padding:16px;text-align:center;cursor:pointer}
-#solte b{display:block;font-size:18px}
-#solte.sobre,#solte:focus-within{background:#111;color:#fff}
-#arquivo,#arqcopia{position:absolute;opacity:0;width:1px;height:1px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-button,.botao{font:inherit;min-height:42px;padding:7px 14px;border:1px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer;display:inline-block}
-.botao:focus-within{outline:3px solid #0a5cff}
-.chips button[aria-pressed=true],button.sim{background:#111;color:#fff}
-button.sim{font-weight:700;font-size:18px;padding:10px 28px}
-:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
-section.bloco{margin:0 0 18px}
-.grade{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.grade>*{grid-column:span 6}.grade>.m{grid-column:span 3}.grade>.d{grid-column:span 4}.grade>.p{grid-column:span 2}
-label{display:block;font-weight:600}
-input,select,textarea{font:inherit;width:100%;min-height:42px;padding:7px 10px;border:1px solid #777;border-radius:6px;background:#fff;color:#111;margin-top:2px}
-#vol,#doc{font-size:21px;font-weight:700;border:2px solid #111}
-#aviso,.msg{margin:0;min-height:22px}
-.ruim{color:#b00020;font-weight:600}.bom{color:#00683a;font-weight:600}
-#inicio{background:#fff;border:2px solid #111;border-radius:8px;padding:12px 16px;margin-bottom:16px}
-#erro{color:#b00020;font-weight:600;white-space:pre-line;margin:10px 0}#erro:empty{display:none}
-.acoes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.linha{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #bbb}
-.linha>:first-child{flex:1}.linha input[type=number]{width:110px;flex:none;font-size:20px;font-weight:700}
-.nota{color:#444;margin:4px 0 12px;max-width:70ch}
-summary{cursor:pointer;font-weight:600;min-height:32px}#c_res{white-space:pre-line;font-weight:600}
-.cad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.rolar{max-height:340px;overflow:auto}
-/* Etiqueta: as medidas são proporcionais à largura, então a prévia é igual à impressão. */
-.folha{position:relative;width:100%;aspect-ratio:100/149.5;background:#fff;color:#000;overflow:hidden;container-type:inline-size;font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700;text-transform:uppercase}
-.previa .folha{box-shadow:0 2px 12px #0003;margin-bottom:12px}
-.txt{position:absolute;inset:0;padding:5cqw 5.5cqw 3cqw;font-size:calc(5.9cqw*var(--k,1));line-height:1.18}
-.txt p{margin:0 0 .38em;overflow-wrap:anywhere}
-/* Rótulo e valor em colunas: se um endereço longo quebrar, não volta para baixo do rótulo. */
-.txt .cp{display:flex;gap:.28em}.cp u{flex:none}.cp span{flex:1}.cp.um span{white-space:nowrap}
-.txt h3{font-size:1.05em;margin:0 0 .4em;text-decoration:underline}
-.txt u{text-underline-offset:.1em}
-.rem{font-size:.72em;border-bottom:.6cqw solid #000;padding:0 0 .5em;margin-bottom:.7em}
-.rem p{margin-right:22cqw}
-.txt .vol{font-size:1.9em;text-align:center;margin:.25em 0 0;line-height:1}
-.simp{text-align:center;display:flex;flex-direction:column;justify-content:center;font-size:calc(7.4cqw*var(--k,1));text-decoration:underline;text-underline-offset:.12em}
-.simp img{width:22cqw;margin:0 auto 4cqw;display:block}.simp p{margin:0 0 .75em}.simp .um span{display:block;white-space:nowrap}.simp .tel{font-size:1.2em}.simp .vol{font-size:1.5em;margin:0}
-.folha>img{position:absolute;right:5cqw;top:5cqw;width:20cqw}
-.meia{height:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4cqw 6cqw;gap:1.8cqw;overflow:hidden;line-height:1.12;text-decoration:underline;text-underline-offset:.12em}
-.meia img{width:17cqw;margin-bottom:1cqw}.meia b{font-size:8cqw;overflow-wrap:anywhere}.meia span{font-size:6.2cqw}.meia i{font-style:normal;font-size:9cqw}
-/* Comprovante de entrega */
-.comp{position:relative;width:100%;background:#fff;color:#000;overflow:hidden;container-type:inline-size;font-family:Calibri,Carlito,Arial,sans-serif}
-.comp.a4{aspect-ratio:210/148}.comp.et{aspect-ratio:100/149.5}
-.previa .comp{box-shadow:0 2px 12px #0003}
-.cc{position:absolute;inset:0;display:flex;flex-direction:column;line-height:1.2}
-.a4 .cc{padding:4cqw 5cqw 3cqw;font-size:calc(1.85cqw*var(--k,1));gap:1.1cqw}
-.et .cc{padding:4cqw 4.5cqw 3cqw;font-size:calc(3.35cqw*var(--k,1));gap:1.7cqw}
-.cc p{margin:0;overflow-wrap:anywhere}
-.topo{display:flex;align-items:center;gap:1em;border-bottom:.22em solid #000;padding-bottom:.5em}
-.topo img{height:4.2em}.topo div{flex:1}.topo h3{margin:0;font-size:1.55em;line-height:1.05}
-.partes{display:grid;gap:.7em 1.6em}.a4 .partes{grid-template-columns:1fr 1fr}
-.partes h4,.receb h4{margin:0 0 .15em;font-size:1.05em;text-transform:uppercase}
-.partes .n{font-weight:700;text-transform:uppercase}.partes p{text-transform:uppercase}
-.receb{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:.5em;border:.14em solid #000;padding:.7em .9em}
-.campo{display:flex;align-items:flex-end;gap:.4em}.campo i{flex:1;border-bottom:.1em solid #000;min-height:1.75em;font-style:normal}
-.campo b,.campo span{flex:none}.cx{display:inline-block;width:1em;height:1em;border:.12em solid #000;vertical-align:-.12em;margin-right:.3em}
-.par{display:grid;gap:.5em 1.4em}.a4 .par{grid-template-columns:1fr 1fr}
-.assin{display:grid;grid-template-columns:1fr 2.6fr;gap:1.6em;text-align:center}.assin p{border-top:.12em solid #000;margin-top:3.1em;padding-top:.2em}
-.et .assin{gap:1em}.et .assin p{margin-top:2.6em}
-#impressao{display:none}
-@media(max-width:820px){.duas,.cad{grid-template-columns:minmax(0,1fr)}.lado{position:static}}
-@media print{
- body{background:#fff}header,main{display:none}#impressao{display:block}
- .folha{width:100mm;height:149.5mm;aspect-ratio:auto;break-after:page;break-inside:avoid}
- .comp.et{width:100mm;height:149.5mm;aspect-ratio:auto;break-after:page}.comp.a4{width:210mm;height:148mm;aspect-ratio:auto;break-inside:avoid}
- .comp.a4:nth-child(odd){border-bottom:.3mm dashed #000}.comp.a4:nth-child(even){break-after:page}
- #impressao>:last-child{break-after:auto}
-}
-</style>
+<style>/*ESTILO*/</style>
 </head>
 <body>
-<header><div><h1>Etiquetas IL</h1><nav id="abas">
-<button type="button" data-aba="envio">Rodoviária / avião / Correios</button>
-<button type="button" data-aba="apoio">Casa de apoio</button>
-<button type="button" data-aba="retirada">Retirada</button>
-<button type="button" data-aba="portador">Portador das filiais</button>
-<button type="button" data-aba="cadastros">Cadastros</button></nav></div></header>
+<aside><img id="marca" alt="IL Produtos Estéticos">
+<nav id="abas" aria-label="Seções">
+<button type="button" data-aba="envio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Rodoviária, avião, Correios</button>
+<button type="button" data-aba="apoio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM9.5 20v-6h5v6"/></svg>Casa de apoio</button>
+<button type="button" data-aba="retirada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2M9.5 14.5l2 2 3.5-4"/></svg>Retirada</button>
+<button type="button" data-aba="portador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6-4 6 4v12M15 12h6v9M3 21h18M7 12h4M7 16h4"/></svg>Portador das filiais</button>
+<button type="button" data-aba="clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M16 3.5a4 4 0 0 1 0 7.2M18 15c2.5.8 4 3 4 6"/></svg>Clientes</button>
+<button type="button" data-aba="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Ajustes</button>
+</nav>
+<button type="button" id="copiastatus"></button>
+</aside>
 <main>
+<h1 id="titulo"></h1><p id="sub"></p>
 <div id="erro" role="alert"></div>
-<div id="inicio" hidden><b>Primeiro uso neste navegador:</b> escolha o arquivo da cópia dos cadastros (cadastros-etiquetas-....json), que fica na pasta de downloads. Ele traz remetentes, filiais e clientes. <button type="button" id="irinicio">Escolher arquivo da cópia</button></div>
+<div id="inicio" hidden><b>Primeiro uso neste navegador.</b> Escolha o arquivo da cópia dos cadastros (cadastros-etiquetas-....json), que fica na pasta de downloads. Ele traz remetentes, filiais e clientes.<button type="button" class="sim" id="irinicio">Escolher arquivo da cópia</button></div>
 
 <div id="envio_aba" class="duas">
 <div>
 <section class="bloco" data-t="envio"><label id="solte"><input type="file" id="arquivo" accept="application/pdf,.pdf" multiple><b>Solte aqui o PDF da DC-e</b>ou clique para escolher. Pode ser mais de um.</label></section>
 <section class="bloco" data-t="envio"><h2>Filiais</h2><div class="chips" id="filiais"></div></section>
-<section class="bloco" data-t="envio apoio"><label>Buscar cliente salvo<input id="busca" placeholder="Nome, cidade, CPF ou telefone" autocomplete="off"></label><div class="chips" id="achados" style="margin-top:6px"></div></section>
+<section class="bloco" data-t="envio apoio retirada"><label>Buscar cliente salvo<input id="busca" placeholder="Nome, cidade, CPF ou telefone" autocomplete="off"></label><div class="chips" id="achados"></div></section>
 <form id="dados" class="grade" autocomplete="off">
 <label class="d" data-t="envio">CPF ou CNPJ<input id="doc"></label>
 <label class="p">Volumes<input id="vol" type="number" min="1" max="999"></label>
@@ -116,6 +42,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}#c_res{white-space:pre-li
 <label data-t="envio">Envio<input id="envio"></label>
 <div class="chips" id="envios" data-t="envio"></div>
 <label>Nome<input id="nome"></label>
+<div class="chips" id="sug" aria-label="Clientes parecidos"></div>
 <label data-t="envio">Endereço, número e bairro<input id="end"></label>
 <label class="p" data-t="envio">CEP<input id="cep" inputmode="numeric"></label>
 <label class="d" data-t="envio apoio">Cidade - UF<input id="cid"></label>
@@ -124,7 +51,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}#c_res{white-space:pre-li
 <label class="d" data-t="envio">Remetente<select id="rem"></select></label>
 <label class="p">Só os volumes<input id="faixa" placeholder="todos (ou 4-8)"></label>
 </form>
-<div class="acoes"><button type="button" id="nova">Nova etiqueta</button><button type="button" id="salvarfilial" data-t="envio">Salvar como filial</button></div>
+<div class="acoes"><button type="button" id="nova">Nova etiqueta</button><button type="button" id="salvarcliente">Salvar cliente</button><button type="button" id="salvarfilial" data-t="envio">Salvar como filial</button></div>
 </div>
 <div class="lado">
 <div class="chips" id="modos" data-t="envio" style="margin-bottom:12px"><button type="button" data-modo="etq">Etiqueta</button><button type="button" data-modo="comp">Comprovante de entrega</button></div>
@@ -140,548 +67,60 @@ summary{cursor:pointer;font-weight:600;min-height:32px}#c_res{white-space:pre-li
 
 <div id="portador_aba" class="duas" hidden>
 <div>
-<h2>Quantos volumes vão para cada filial?</h2>
+<div class="caixa"><h2>Quantos volumes vão para cada filial?</h2>
 <p class="nota">Deixe 0 nas filiais que não recebem hoje. Saem dois volumes por etiqueta de 100×150 mm, um em cada metade.</p>
 <div id="linhas"></div>
 <div class="acoes"><button type="button" id="p_add">Adicionar filial</button><button type="button" id="p_zerar">Zerar quantidades</button></div>
 <div class="linha" style="border:0"><label>Mesma quantidade para todas<input id="p_todas" type="number" min="0" max="999" value="1"></label><button type="button" id="p_aplicar" style="align-self:end">Aplicar</button></div>
-<label>Nome da empresa na etiqueta<input id="p_empresa"></label>
+<label>Nome da empresa na etiqueta<input id="p_empresa"></label></div>
 </div>
-<div class="lado"><div class="acoes" style="margin-top:0"><button class="sim" id="p_imprimir" type="button">Imprimir</button></div><div class="previa rolar" id="p_previa" style="max-height:75vh"></div></div>
+<div class="lado"><div class="acoes" style="margin-top:0"><button class="sim" id="p_imprimir" type="button">Imprimir</button></div><div class="previa rolar" id="p_previa"></div></div>
 </div>
 
-<div id="cadastros_aba" class="cad" hidden>
+<div id="clientes_aba" hidden>
+<div class="barra"><input id="c_busca" type="search" placeholder="Buscar por nome, cidade, CPF ou telefone" aria-label="Buscar cliente"><button type="button" class="sim" id="c_novo">Novo cliente</button><button type="button" id="c_site">Importar do site da DC-e</button></div>
+<div class="barra"><div class="chips" id="c_filtros" role="group" aria-label="Tipo de cliente"></div><span id="c_total" role="status"></span></div>
+<div class="fichas" id="c_clientes"></div>
+<div class="acoes"><button type="button" id="c_mais" hidden>Mostrar mais</button></div>
+</div>
+
+<div id="ajustes_aba" class="cad" hidden>
+<section><h2>Cópia de segurança</h2><p class="nota">Os cadastros ficam só neste navegador, neste computador. Se alguém limpar os dados do navegador, eles somem: salve uma cópia toda semana. O mesmo arquivo leva os cadastros para outro computador.</p>
+<div class="acoes"><button type="button" class="sim" id="copia">Salvar cópia</button><label class="botao"><input type="file" id="arqcopia" accept=".json,application/json">Carregar cópia</label></div></section>
 <section><h2>Filiais por transportadora</h2><p class="nota">Para mudar uma filial, clique em Editar, altere os dados e use "Salvar como filial".</p><div id="c_filiais"></div></section>
-<section><h2>Clientes salvos</h2><p class="nota">Cada cliente é salvo sozinho quando você imprime a etiqueta dele.</p>
-<details id="c_det"><summary>Importar a lista do site da DC-e</summary>
-<ol><li>No site, abra Destinatários e role até o fim da lista.</li><li>Clique em uma parte vazia da página, aperte Ctrl+A e depois Ctrl+C.</li><li>Clique no quadro abaixo, aperte Ctrl+V. A importação é automática.</li></ol>
-<textarea id="c_cola" rows="5" aria-label="Lista copiada do site"></textarea><div class="acoes"><button type="button" id="c_importar">Importar texto do quadro</button></div><p id="c_res" role="status"></p></details>
-<p id="c_total" class="nota"></p><input id="c_busca" placeholder="Buscar" aria-label="Buscar cliente"><div id="c_clientes" class="rolar"></div></section>
-<section><h2>Clientes de casa de apoio</h2><p class="nota">Também são salvos sozinhos quando você imprime.</p><div id="c_apoio" class="rolar"></div></section>
 <section><h2>Atalhos de envio</h2><div id="c_transp"></div><form id="c_novat" class="linha" style="border:0"><input id="c_nomet" placeholder="Nova transportadora" aria-label="Nova transportadora"><button>Adicionar</button></form></section>
 <section><h2>Remetentes</h2><div id="c_rems"></div></section>
-<section><h2>Cópia de segurança</h2><p class="nota">Os cadastros ficam só neste navegador, neste computador. Limpar os dados do navegador apaga tudo: guarde uma cópia de vez em quando. Use a mesma cópia para levar os cadastros a outro computador. O Ctrl+V é só para a lista do site da DC-e, em Clientes salvos.</p>
-<div class="acoes"><button type="button" id="copia">Salvar cópia</button><label class="botao"><input type="file" id="arqcopia" accept=".json,application/json">Carregar cópia (arquivo)</label></div><p class="msg bom" id="c_msg" role="status"></p></section>
 </div>
 </main>
+
+<dialog id="dlg" aria-labelledby="dlg_t"><form method="dialog"><h2 id="dlg_t"></h2><div id="dlg_c"></div><div class="fim"><button id="dlg_nao" value="nao">Voltar</button><button id="dlg_sim" class="sim" value="sim"></button></div></form></dialog>
+
+<dialog id="dlgcli" aria-labelledby="k_t"><form id="k_form" novalidate autocomplete="off"><h2 id="k_t"></h2>
+<div class="grade">
+<label>Como costuma receber<select id="k_tipo"><option value="envio">Rodoviária, avião ou Correios</option><option value="apoio">Casa de apoio</option><option value="retirada">Retirada</option></select></label>
+<label>Nome<input id="k_nome" aria-describedby="k_erro"></label>
+<label class="m">Telefone com DDD<input id="k_tel" inputmode="tel"></label>
+<label class="m">CPF ou CNPJ<input id="k_doc"></label>
+<label class="d">Cidade - UF<input id="k_cid"></label>
+<label class="p">CEP<input id="k_cep" inputmode="numeric"></label>
+<label>Endereço, número e bairro<input id="k_end"></label>
+<label class="m">Envio preferido<input id="k_envio" list="k_envios"></label><datalist id="k_envios"></datalist>
+<label class="m">Casa de apoio<input id="k_casa" placeholder="Igual à cidade"></label>
+</div><p id="k_erro" class="ruim" role="alert"></p>
+<div class="fim"><button type="button" id="k_cancelar">Cancelar</button><button class="sim">Salvar cliente</button></div></form></dialog>
+
+<dialog id="dlgsite" aria-labelledby="s_t"><h2 id="s_t">Importar do site da DC-e</h2>
+<ol><li>No site, abra Destinatários e role até o fim da lista.</li><li>Clique em uma parte vazia da página, aperte Ctrl+A e depois Ctrl+C.</li><li>Clique no quadro abaixo e aperte Ctrl+V. A importação é automática.</li></ol>
+<textarea id="c_cola" rows="5" aria-label="Lista copiada do site"></textarea><p id="c_res" role="status" style="white-space:pre-line;font-weight:600"></p>
+<div class="fim"><button type="button" id="c_importar">Importar texto do quadro</button><button type="button" class="sim" id="s_fechar">Concluir</button></div></dialog>
+
+<div id="avisos" role="status" aria-live="polite"></div>
 <div id="impressao"></div>
 <script>/*PDFJS*/</script>
 <script>/*WORKER*/</script>
 <script>
 {
-const LOGO='/*LOGO*/';
-const PADRAO=/*PADRAO*/;
-const $=i=>document.getElementById(i);
-const CAMPOS=['doc','vol','envio','nome','end','cep','cid','rem','faixa','ref','tel','casa'];
-const CADASTRO=['nome','doc','end','cep','cid','envio','rem','tel'];
-const CHAVE='etiquetas-il';
-
-// ---------- memória ----------
-let D=structuredClone(PADRAO);
-try{const s=JSON.parse(localStorage.getItem(CHAVE));if(s)D={...D,...s}}catch{}
-function guardar(){
-  try{localStorage.setItem(CHAVE,JSON.stringify(D))}
-  catch{$('erro').textContent='Este navegador não está deixando salvar os cadastros. Use "Salvar cópia" em Cadastros.'}
-}
-const simples=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim();
-// Nome da cidade sempre por extenso, com "- UF" preso à última palavra.
-const cidade=s=>String(s||'').trim().replace(/^VIT[\w.]*\s+(?:DA\s+|D[A.]?\s+)?CONQ[\w.]*/i,'Vitória da Conquista').replace(/\s*-\s*([A-Za-z]{2})\.?$/,' - $1');
-const inteiro=(v,min)=>Math.max(min,Math.min(999,parseInt(v,10)||min));
-const ficha=e=>Object.fromEntries(CADASTRO.map(k=>[k,e[k]||'']));
-
-// ---------- CPF, CNPJ e CEP ----------
-const limpo=s=>String(s||'').toUpperCase().replace(/[^0-9A-Z*]/g,'');
-const digito=(s,pesos)=>{const r=pesos.reduce((t,p,i)=>t+p*(s.charCodeAt(i)-48),0)%11;return r<2?0:11-r};
-function docValido(s){
-  s=limpo(s);
-  if(/^(.)\1+$/.test(s))return false;
-  if(/^\d{11}$/.test(s))return digito(s,[10,9,8,7,6,5,4,3,2])==s[9]&&digito(s,[11,10,9,8,7,6,5,4,3,2])==s[10];
-  const p=[5,4,3,2,9,8,7,6,5,4,3,2];
-  return/^[0-9A-Z]{12}\d\d$/.test(s)&&digito(s,p)==s[12]&&digito(s,[6,...p])==s[13];
-}
-function docFormatado(s){
-  const n=limpo(s);
-  if(/^\d{11}$/.test(n))return n.replace(/(...)(...)(...)(..)/,'$1.$2.$3-$4');
-  if(/^[0-9A-Z]{12}\d\d$/.test(n))return n.replace(/(..)(...)(...)(....)(..)/,'$1.$2.$3/$4-$5');
-  return String(s||'').trim();
-}
-const combina=(doc,mascara)=>{const a=limpo(doc),b=limpo(mascara);return!!b&&a.length==b.length&&[...b].every((c,i)=>c=='*'||c==a[i])};
-const rotulo=d=>limpo(d).length==14?'CNPJ':'CPF';
-const cepFormatado=s=>{const n=String(s||'').replace(/\D/g,'');return n.length==8?n.slice(0,5)+'-'+n.slice(5):String(s||'').trim()};
-
-// ---------- fila de etiquetas ----------
-let lista=[],atual=0,modo='etq';
-// tipo: "envio" (transportadora ou Correios), "apoio" (casa de apoio) ou "retirada". Os dois últimos não têm DC-e nem remetente.
-const nova=o=>({tipo:'envio',tel:'',casa:'',nome:'',doc:'',end:'',cep:'',cid:'',envio:'',rem:'pf',vol:1,faixa:'',ref:'',mascara:'',prot:'',filial:'',salvo:false,impressa:false,...o});
-const vazia=e=>!e.impressa&&!['nome','doc','end','cep','cid','tel','casa'].some(k=>e[k]);
-function telFormatado(s){
-  let n=String(s||'').replace(/\D/g,'');
-  if(n.length>11&&n.startsWith('55'))n=n.slice(2);
-  if((n.length==11||n.length==12)&&n[0]=='0')n=n.slice(1);
-  return n.length==10||n.length==11?`(${n.slice(0,2)}) ${n.slice(2,-4)}-${n.slice(-4)}`:String(s||'').trim();
-}
-const casaDe=e=>(e.casa.trim().replace(/^casa de apoio\s*/i,'')||cidade(e.cid).replace(/\s*-\s*[A-Z]{2}$/,'')).trim();
-function situacao(e){
-  if(e.tipo!='envio')return['',e.tipo=='apoio'&&/^\(\d\d\) 9\d{3}-/.test(telFormatado(e.tel))?'Confira o telefone: se for celular, falta um 9 depois do DDD.':''];
-  if(!limpo(e.doc))return['ruim',e.mascara?`Cole o CPF completo. Na DC-e: ${e.mascara}`:'Falta o CPF ou CNPJ.'];
-  if(!docValido(e.doc))return['ruim','CPF ou CNPJ inválido. Confira os números.'];
-  if(e.mascara&&!combina(e.doc,e.mascara))return['ruim',`Este CPF não é o da DC-e (${e.mascara}). Pode ser de outro cliente.`];
-  if(e.salvo)return['bom',e.filial?`Dados da filial ${e.filial}.`:'Cliente já cadastrado: CPF preenchido.'];
-  return['bom',e.mascara?'CPF válido e igual ao da DC-e.':'Número válido.'];
-}
-function volumes(e){
-  const n=inteiro(e.vol,1),f=e.faixa.replace(/\s/g,'');
-  if(!f)return Array.from({length:n},(_,i)=>i+1);
-  const s=new Set;
-  for(const p of f.split(/[,;]/)){
-    const m=p.match(/^(\d+)(?:[-a](\d+))?$/i);
-    if(!m)return[];
-    const a=+m[1],b=+(m[2]||m[1]);
-    if(a<1||b>n||a>b)return[];
-    for(let i=a;i<=b;i++)s.add(i);
-  }
-  return[...s].sort((a,b)=>a-b);
-}
-const FAIXA='"Só os volumes" não combina com a quantidade. Exemplo: 4-8.';
-function pendencias(e){
-  if(e.tipo!='envio'){
-    const p=[];
-    if(!e.nome.trim())p.push('Falta: nome.');
-    if(e.tipo=='apoio'){if(!e.cid.trim())p.push('Falta: cidade.');if(!/^\(/.test(telFormatado(e.tel)))p.push('Falta o telefone com DDD.')}
-    if(!volumes(e).length)p.push(FAIXA);
-    return p;
-  }
-  if(!(D.rems[e.rem]||D.rems.pf).nome.trim()&&!vazia(e))return['Falta cadastrar o remetente. Carregue a cópia em Cadastros.'];
-  if(modo=='comp'){
-    if(vazia(e))return[];
-    const p=[],[c,t]=situacao(e);
-    if(c=='ruim')p.push(t);
-    for(const[k,n]of[['nome','nome'],['end','endereço da entrega'],['cid','cidade']])if(!e[k].trim())p.push(`Falta: ${n}.`);
-    return p;
-  }
-  const p=[],[c,t]=situacao(e),cep=e.cep.replace(/\D/g,'');
-  if(c=='ruim')p.push(t);
-  for(const[k,n]of[['nome','nome'],['cid','cidade'],['envio','envio (escolha a transportadora)']])if(!e[k].trim())p.push(`Falta: ${n}.`);
-  if(/^(SEDEX|PAC)\b/.test(simples(e.envio))&&(!cep||!e.end.trim()))p.push('Pelos Correios, preencha endereço e CEP.');
-  if(e.cep.trim()&&cep.length!=8)p.push('O CEP precisa ter 8 números.');
-  if(!volumes(e).length)p.push(FAIXA);
-  return p;
-}
-function incluir(novas){
-  lista=lista.filter(e=>!vazia(e));
-  atual=lista.length;lista.push(...novas);
-  const ant=lista.filter(e=>e.impressa);
-  if(ant.length>20){lista.splice(lista.indexOf(ant[0]),1);atual--}
-  abrir(atual);
-}
-const deFilial=f=>nova({...ficha(f),filial:f.filial,salvo:true});
-const deCliente=c=>nova({...ficha(c),salvo:true});
-const deApoio=c=>nova({tipo:'apoio',nome:c.nome,cid:c.cid,tel:telFormatado(c.tel),casa:c.casa||'',salvo:true});
-
-// ---------- leitura da DC-e ----------
-function extrair(texto){
-  const t=texto.replace(/\s+/g,' ');
-  const entre=(s,a,b)=>{const i=s.indexOf(a);if(i<0)return'';const r=s.slice(i+a.length),j=b?r.indexOf(b):-1;return(j<0?r:r.slice(0,j)).trim().replace(/\s*\.$/,'')};
-  const r=entre(t,'IDENTIFICAÇÃO DO REMETENTE','IDENTIFICAÇÃO DO DESTINATÁRIO');
-  const d=entre(t,'IDENTIFICAÇÃO DO DESTINATÁRIO','IDENTIFICAÇÃO DOS CORREIOS');
-  const doc=entre(d,'IDOUTROS DEST.','NOME DESTINATÁRIO').replace(/\s/g,''),nome=entre(d,'NOME DESTINATÁRIO','CIDADE-UF DESTINATÁRIO');
-  const cid=cidade(entre(d,'CIDADE-UF DESTINATÁRIO','ENDEREÇO DESTINATÁRIO'));
-  const bruto=entre(d,'ENDEREÇO DESTINATÁRIO');
-  if(!nome||!bruto)return null;
-  // O PDF pode quebrar a linha no meio do CEP, por isso os espaços são aceitos.
-  const RE=/[\s,-]*\bCEP\s*:?\s*((?:\d[\s.-]*){8})/i;
-  const cep=(bruto.match(RE)||[])[1]||'';
-  const end=bruto.replace(RE,'').replace(/[\s,.-]+$/,'').replace(/\bS\s*\/\s*N\b/gi,'S/N').replace(/,\s*([^,]+)$/,(m,b)=>/^(\d|S\/N)/i.test(b)?m:' - '+b);
-  const prot=(t.match(/PROTOCOLO DE AUTORIZAÇÃO\D*(\d{10,})/)||[])[1]||'';
-  const remDoc=entre(r,'IDOUTROS REMETENTE','NOME REMETENTE').replace(/\s/g,'');
-  const rem=Object.keys(D.rems).find(k=>combina(D.rems[k].doc,remDoc))||'pf';
-  const oculto=doc.includes('*');
-  return{nome,end,cep:cepFormatado(cep),cid,rem,doc:oculto?'':docFormatado(doc),mascara:oculto?doc:'',prot};
-}
-// Completa com o cadastro quando os dígitos visíveis e o nome (ou o primeiro e o último nome) batem.
-function completar(e){
-  const alvo=e.mascara||e.doc,p=s=>simples(s).split(' ').filter((x,i,a)=>!i||i==a.length-1).join(' ');
-  const acha=l=>{let a=l.filter(c=>combina(c.doc,alvo)&&p(c.nome)==p(e.nome));const x=a.filter(c=>simples(c.nome)==simples(e.nome));if(x.length)a=x;return a.length==1?a[0]:null};
-  const f=acha(D.filiais);
-  if(f)return{...deFilial(f),mascara:e.mascara,prot:e.prot};
-  const c=acha(D.clientes);
-  return nova(c?{...e,doc:c.doc,envio:c.envio,tel:c.tel||'',salvo:true}:e);
-}
-async function lerPdf(f){
-  const tarefa=pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,verbosity:0});
-  try{
-    const c=await(await(await tarefa.promise).getPage(1)).getTextContent();
-    return extrair(c.items.map(i=>i.str).join(' '));
-  }finally{tarefa.destroy()}
-}
-async function receber(arqs){
-  const erros=[],novas=[];
-  for(const f of arqs){
-    try{
-      const e=await lerPdf(f);
-      if(!e)erros.push(`${f.name}: não encontrei os dados do destinatário. É o PDF da DC-e?`);
-      else if(e.prot&&[...lista,...novas].some(x=>x.prot==e.prot))erros.push(`${f.name}: esta DC-e já está na lista de etiquetas.`);
-      else novas.push(completar(e));
-    }catch{erros.push(`${f.name}: não consegui abrir este PDF.`)}
-  }
-  trocarAba('envio');
-  if(novas.length)incluir(novas);
-  $('erro').textContent=erros.join('\n');
-}
-
-// ---------- desenho das etiquetas ----------
-function el(tag,texto,classe){const x=document.createElement(tag);if(texto!=null)x.textContent=texto;if(classe)x.className=classe;return x}
-function botao(texto,fn,apertado){const b=el('button',texto);b.type='button';if(apertado!=null)b.setAttribute('aria-pressed',apertado);b.onclick=fn;return b}
-function logo(){const i=el('img');i.src=LOGO;i.alt='';return i}
-// min: até quanto a letra desta linha pode diminuir antes de o texto quebrar.
-function linha(rot,val,min=.5){const p=el('p',null,'cp um');p.dataset.min=min;p.append(el('u',rot+':'),el('span',val));return p}
-function folhaSimples(e,v){
-  const f=el('article',null,'folha'),t=el('div',null,'txt simp'),n=inteiro(e.vol,1);
-  const um=s=>{const p=el('p',null,'um');p.dataset.min=.5;p.append(el('span',s));return p};
-  t.append(logo(),um(D.empresa),el('p','Cliente: '+e.nome));
-  if(e.tipo=='apoio'){
-    const tel=um(telFormatado(e.tel));tel.classList.add('tel');
-    t.append(um('Cidade: '+cidade(e.cid)),tel,el('p','Envio: casa de apoio '+casaDe(e)));
-  }else t.append(um('Envio: retirada'));
-  if(n>1)t.append(el('p',`VOL ${v}/${n}`,'vol'));
-  f.append(t);return f;
-}
-function folha(e,v){
-  if(e.tipo!='envio')return folhaSimples(e,v);
-  const f=el('article',null,'folha'),t=el('div',null,'txt'),r=D.rems[e.rem]||D.rems.pf,cab=el('div',null,'rem'),n=inteiro(e.vol,1);
-  cab.append(el('h3','Remetente:'),linha('Nome',r.nome),linha(rotulo(r.doc),docFormatado(r.doc)),linha('CEP',r.cep),linha('End.',r.end),linha('Bairro',r.bairro),linha('Cidade',cidade(r.cid)));
-  t.append(cab,el('h3','Destinatário:'),linha('Nome',e.nome,.72),linha(rotulo(e.doc),docFormatado(e.doc)||e.mascara));
-  if(e.end.trim())t.append(linha('End.',e.end,.8));
-  if(e.cep.trim())t.append(linha('CEP',cepFormatado(e.cep)));
-  t.append(linha('Cidade',cidade(e.cid)),linha('Envio',e.envio));
-  if(n>1)t.append(el('p',`VOL ${v}/${n}`,'vol'));
-  f.append(logo(),t);return f;
-}
-// Ajusta a letra para cada campo caber em uma linha e tudo caber na folha. Precisa estar visível na tela.
-function ajustar(f){
-  const t=f.querySelector('.txt,.cc'),passa=p=>{const s=p.lastChild;return s.scrollWidth>s.clientWidth};
-  let k=1;const por=v=>f.style.setProperty('--k',k=v);
-  const ls=[...t.querySelectorAll('.um')],iguais=ls.filter(p=>!p.closest('.rem')&&p.dataset.min!='0.8');
-  while(k>.82&&iguais.some(passa))por(k-.02);
-  for(const p of ls){
-    let s=1;
-    while(passa(p)&&s>+p.dataset.min)p.style.fontSize=(s-=.02)+'em';
-    if(passa(p)){p.classList.remove('um');p.style.fontSize=Math.max(.85,+p.dataset.min)+'em'}
-  }
-  while((t.scrollHeight>t.clientHeight||t.matches('.cc')&&[...t.children].some(c=>c.scrollHeight>c.clientHeight+2))&&k>.45)por(k-.02);
-}
-// ---------- comprovante de entrega ----------
-function comprovante(e,via){
-  const a4=D.formato!='et',f=el('article',null,'comp '+(a4?'a4':'et')),c=el('div',null,'cc'),r=D.rems[e.rem]||D.rems.pf,d=new Date,n=inteiro(e.vol,1);
-  const campo=(rot,val)=>{const p=el('p',null,'campo');p.append(el('b',rot+':'),val?el('span',val):el('i'));return p};
-  const cx=s=>{const x=el('span');x.append(el('span',null,'cx'),s);return x};
-  const topo=el('div',null,'topo'),tt=el('div');
-  tt.append(el('h3','Comprovante de entrega'),el('p',(vazia(e)?'Emitido em ____/____/______':`Emitido em ${d.toLocaleDateString('pt-BR')}`)+(a4?` · ${via}`:'')));
-  if(e.ref.trim())tt.append(el('p','Pedido ou nota: '+e.ref));
-  if(e.prot)tt.append(el('p','Protocolo da DC-e: '+e.prot));
-  topo.append(tt,logo());
-  const parte=(t,o)=>{
-    const x=el('div');x.append(el('h4',t));
-    if(!o.nome.trim()){x.append(campo('Nome'),campo('CPF ou CNPJ'),campo('Endereço'),campo('Cidade'));return x}
-    x.append(el('p',o.nome,'n'),el('p',`${rotulo(o.doc)}: ${docFormatado(o.doc)||o.mascara||''}`));
-    if(o.end.trim())x.append(el('p',o.end));else x.append(campo('Endereço'));
-    x.append(el('p',[o.cep.trim()&&'CEP '+cepFormatado(o.cep),cidade(o.cid)].filter(Boolean).join(' · ')));return x};
-  const partes=el('div',null,'partes');
-  partes.append(parte('Remetente',{...r,end:[r.end,r.bairro].filter(Boolean).join(' - ')}),parte('Destinatário',e));
-  const g=el('div',null,'par');g.append(campo('Volumes',vazia(e)?'':String(n)));if(D.entregadora.trim())g.append(campo('Empresa de entregas',D.entregadora.trim()));
-  const q=el('div',null,'receb');
-  q.append(el('h4','Recebimento'),el('p',`Declaro que recebi ${vazia(e)||n>1?'os volumes indicados':'o volume indicado'} acima, com embalagem fechada e sem avaria aparente, salvo o que estiver anotado neste comprovante.`));
-  q.append(campo('Nome legível'));
-  const doc=el('p',null,'campo');doc.append(el('b','Documento (obrigatório):'),cx('RG'),cx('CPF'));
-  if(a4){doc.append(el('span','Nº'),el('i'));q.append(doc)}else q.append(doc,campo('Nº do documento'));
-  const fim=el('div',null,'assin');
-  fim.append(el('p','Data'),el('p','Assinatura de quem recebeu'));
-  q.append(fim);
-  c.append(topo,partes,g,q);f.append(c);return f;
-}
-function folhasPortador(){
-  const m=[];
-  for(const b of D.portador){const n=inteiro(b.qtd,0);for(let i=1;i<=n;i++){const d=el('div',null,'meia');const nb=el('b','Filial '+b.nome);nb.style.fontSize=Math.min(8,150/(b.nome.length+7))+'cqw';d.append(logo(),nb,el('span',D.empresa),el('i',`VOL ${i}/${n}`));m.push(d)}}
-  const fs=[];
-  for(let i=0;i<m.length;i+=2){const f=el('article',null,'folha');f.append(...m.slice(i,i+2));fs.push(f)}
-  return{fs,total:m.length};
-}
-
-// ---------- impressão ----------
-let ocupado=false;
-async function mandar(fs,papel='100mm 150mm'){
-  if(ocupado)return;ocupado=true;
-  try{
-    $('papel').textContent=`@page{size:${papel};margin:0}`;
-    $('impressao').replaceChildren(...fs);
-    await Promise.all([...$('impressao').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
-    window.print();
-  }finally{ocupado=false}
-}
-const aImprimir=()=>{if(modo=='comp')return[lista[atual]];const p=lista.filter(e=>!e.impressa&&!vazia(e));return p.length?p:[lista[atual]]};
-async function imprimir(quais){
-  const p=quais.flatMap(e=>pendencias(e).map(t=>[e,`${e.nome||'Etiqueta'}: ${t}`]));
-  if(p.length&&!confirm('Confira antes de imprimir:\n\n'+p.map(x=>x[1]).join('\n')+'\n\nImprimir mesmo assim?')){abrir(lista.indexOf(p[0][0]));return}
-  const fs=[];
-  for(const e of quais){
-    if(modo=='comp'){
-      for(const v of D.formato=='et'?['']:['1ª via: remetente','2ª via: destinatário']){const a=comprovante(e,v);$('previa').replaceChildren(a);ajustar(a);fs.push(a)}
-      continue;
-    }
-    const a=folha(e,1);$('previa').replaceChildren(a);ajustar(a);
-    for(const v of volumes(e)){const f=a.cloneNode(true),x=f.querySelector('.vol');if(x)x.textContent=`VOL ${v}/${inteiro(e.vol,1)}`;fs.push(f)}
-  }
-  if(!fs.length){desenhar();return}
-  await mandar(fs,modo=='comp'&&D.formato!='et'?'A4 portrait':'100mm 150mm');
-  for(const e of quais){if(modo=='etq')e.impressa=true;lembrar(e)}
-  guardar();desenhar();
-}
-function lembrar(e){
-  if(e.tipo=='apoio'&&e.nome.trim()&&/^\(/.test(telFormatado(e.tel))){
-    const c={nome:e.nome.trim(),cid:cidade(e.cid),tel:telFormatado(e.tel),casa:e.casa.trim()};
-    D.apoio=[c,...D.apoio.filter(x=>simples(x.nome+x.cid)!=simples(c.nome+c.cid))];
-  }
-  if(e.tipo!='envio')return;
-  if(e.filial||!docValido(e.doc)||!e.nome.trim()||(e.mascara&&!combina(e.doc,e.mascara)))return;
-  if(D.filiais.some(f=>limpo(f.doc)==limpo(e.doc)))return;
-  D.clientes=[ficha({...e,doc:docFormatado(e.doc)}),...D.clientes.filter(c=>limpo(c.doc)!=limpo(e.doc))];
-}
-
-// ---------- tela: envio ----------
-function desenhar(){
-  $('inicio').hidden=Object.values(D.rems).some(r=>r.nome.trim());
-  const e=lista[atual];if(e.tipo!='envio')modo='etq';
-  const f=modo=='comp'?comprovante(e,'1ª via: remetente'):folha(e,volumes(e)[0]||1);
-  for(const b of $('modos').children)b.setAttribute('aria-pressed',b.dataset.modo==modo);
-  $('op_comp').hidden=modo!='comp';
-  $('previa').replaceChildren(f);if(!$('envio_aba').hidden)ajustar(f);
-  $('filiais').replaceChildren(...D.filiais.map(x=>botao(x.filial,()=>incluir([deFilial(x)]),e.filial==x.filial)));
-  $('casa').placeholder=casaDe({...e,casa:''}).toUpperCase()||'Igual à cidade';
-  $('envios').replaceChildren(...D.transp.map(n=>botao(n,()=>definir('envio',n),simples(n)==simples(e.envio))));
-  if(e.envio.trim()&&!D.transp.some(n=>simples(n)==simples(e.envio)))$('envios').append(botao(`Salvar "${e.envio.trim()}" como atalho`,()=>{D.transp.push(e.envio.trim().toUpperCase());guardar();desenhar()}));
-  $('fila').replaceChildren(...(lista.length<2?[]:lista.map((x,i)=>botao((x.impressa?'✓ ':pendencias(x).length?'! ':'')+(x.filial||x.nome||'Em branco')+(inteiro(x.vol,1)>1?` (${inteiro(x.vol,1)})`:''),()=>abrir(i),i==atual))));
-  const[c,m]=situacao(e);$('aviso').textContent=m;$('aviso').className=c;
-  const n=aImprimir().reduce((t,x)=>t+volumes(x).length,0);
-  $('imprimir').textContent=e.impressa&&aImprimir()[0]==e?'Imprimir de novo':n==1?'Imprimir':`Imprimir ${n} etiquetas`;
-  $('soesta').hidden=aImprimir().length<2&&aImprimir()[0]==e;$('soesta').textContent='Só esta';
-  if(modo=='comp'){const t=lista.filter(x=>x.tipo=='envio'&&!vazia(x)).length;$('imprimir').textContent='Imprimir comprovante';$('soesta').hidden=t<2;$('soesta').textContent=`Todos da lista (${t})`}
-}
-function definir(c,v){lista[atual][c]=v;$(c).value=v;lista[atual].impressa=false;desenhar()}
-function abrir(i){
-  if(!lista.length)lista=[nova()];
-  atual=Math.max(0,Math.min(i,lista.length-1));
-  const e=lista[atual];
-  // Mostra só os campos deste tipo; sem CPF, Volumes vai para o fim do formulário.
-  for(const x of $('envio_aba').querySelectorAll('[data-t]'))x.hidden=!x.dataset.t.split(' ').includes(e.tipo);
-  $(e.tipo=='envio'?'aviso':'faixa').closest('#aviso,label').before($('vol').parentNode);
-  if(!$('envio_aba').hidden)marcarAba(e.tipo);
-  $('rem').replaceChildren(...Object.entries(D.rems).map(([k,r])=>{const o=el('option',r.nome);o.value=k;return o}));
-  for(const c of CAMPOS)$(c).value=e[c];
-  desenhar();
-  const foco=e.tipo!='envio'?$(e.nome?'vol':'nome'):situacao(e)[0]=='bom'?$('vol'):e.filial&&!e.nome?$('nome'):$('doc');
-  if(!$('envio_aba').hidden){foco.focus();foco.select()}
-}
-for(const c of CAMPOS)$(c).addEventListener('input',()=>{
-  const e=lista[atual];e[c]=$(c).value;if(c!='ref')e.impressa=false;if(c=='doc'&&!e.filial)e.salvo=false;desenhar();
-});
-$('doc').addEventListener('change',()=>{$('doc').value=lista[atual].doc=docFormatado($('doc').value)});
-$('cid').addEventListener('change',()=>{$('cid').value=lista[atual].cid=cidade($('cid').value)});
-$('cep').addEventListener('change',()=>{$('cep').value=lista[atual].cep=cepFormatado($('cep').value)});
-// Nos eventos "change" não se redesenha a tela: trocar os botões no meio de um clique faria o clique se perder.
-$('tel').addEventListener('change',()=>{$('tel').value=lista[atual].tel=telFormatado($('tel').value)});
-$('vol').addEventListener('change',()=>{$('vol').value=lista[atual].vol=inteiro($('vol').value,1)});
-$('dados').addEventListener('submit',e=>e.preventDefault());
-// Enter: do CPF vai para Volumes; nos outros campos, abre a próxima incompleta ou imprime.
-$('dados').addEventListener('keydown',e=>{
-  if(e.key!='Enter'||e.target.tagName=='BUTTON')return;
-  e.preventDefault();
-  const tipo=lista[atual].tipo;
-  if(tipo!='envio'){
-    const o=tipo=='apoio'?['nome','cid','tel','vol']:['nome','vol'],i=o.indexOf(e.target.id);
-    if(i>=0&&i<o.length-1){$(o[i+1]).focus();$(o[i+1]).select();return}
-  }
-  if(e.target.id=='doc'){$('vol').focus();$('vol').select();return}
-  const falta=aImprimir().find(x=>x!=lista[atual]&&pendencias(x).length);
-  !pendencias(lista[atual]).length&&falta?abrir(lista.indexOf(falta)):imprimir(aImprimir());
-});
-function buscar(q,max){
-  const s=simples(q),n=limpo(q);
-  return D.clientes.filter(c=>!s||simples(c.nome+' '+c.cid).includes(s)||(/^\d{3,}$/.test(n)&&(limpo(c.doc).includes(n)||String(c.tel||'').replace(/\D/g,'').includes(n)))).slice(0,max);
-}
-const buscarApoio=(q,max)=>{const s=simples(q),n=q.replace(/\D/g,'');return D.apoio.filter(c=>!s||simples(c.nome+' '+c.cid+' '+c.casa).includes(s)||(n.length>2&&c.tel.replace(/\D/g,'').includes(n))).slice(0,max)};
-function acharCliente(){
-  const q=$('busca').value.trim();
-  if(q&&lista[atual].tipo=='apoio'){
-    const a=buscarApoio(q,8),b=buscar(q,8).filter(c=>!a.some(x=>simples(x.nome)==simples(c.nome)));
-    $('achados').replaceChildren(...[...a,...b].slice(0,8).map(c=>botao(`${c.nome} · ${c.cid}${c.tel?' · '+c.tel:''}`,()=>{$('busca').value='';acharCliente();incluir([deApoio(c)])})));
-    if(!$('achados').children.length)$('achados').append(el('span','Nenhum cliente salvo com esse texto.'));
-    return;
-  }
-  $('achados').replaceChildren(...(q?buscar(q,8).map(c=>botao(`${c.nome} · ${c.cid}`,()=>{$('busca').value='';acharCliente();incluir([deCliente(c)])})):[]));
-  if(q&&!$('achados').children.length)$('achados').append(el('span','Nenhum cliente salvo com esse texto.'));
-}
-$('busca').addEventListener('input',acharCliente);
-$('busca').addEventListener('keydown',e=>{if(e.key=='Enter')$('achados').querySelector('button')?.click()});
-$('imprimir').onclick=()=>imprimir(aImprimir());
-$('irinicio').onclick=()=>{trocarAba('cadastros');$('arqcopia').click()};
-$('soesta').onclick=()=>imprimir(modo=='comp'?lista.filter(x=>x.tipo=='envio'&&!vazia(x)):[lista[atual]]);
-for(const b of $('modos').children)b.onclick=()=>{modo=b.dataset.modo;desenhar()};
-for(const k of['entregadora','formato']){$(k).value=D[k];$(k).addEventListener('input',()=>{D[k]=$(k).value;guardar();desenhar()})}
-$('nova').onclick=()=>incluir([nova({tipo:lista[atual].tipo})]);
-$('tirar').onclick=()=>{lista.splice(atual,1);abrir(atual)};
-$('salvarfilial').onclick=()=>{
-  const e=lista[atual],n=prompt('Nome do botão da filial:',e.filial||e.cid.replace(/\s*-\s*\w\w$/,''))?.trim();
-  if(!n)return;
-  const i=D.filiais.findIndex(f=>simples(f.filial)==simples(n)),f={filial:n,...ficha({...e,doc:docFormatado(e.doc),cep:cepFormatado(e.cep)})};
-  if(i>=0&&simples(n)!=simples(e.filial)&&!confirm(`Já existe a filial ${n}. Substituir?`))return;
-  i<0?D.filiais.push(f):D.filiais[i]=f;
-  e.filial=n;e.salvo=true;guardar();cadastros();desenhar();
-};
-$('arquivo').onchange=async e=>{const a=[...e.target.files];e.target.value='';await receber(a)};
-addEventListener('dragover',e=>{e.preventDefault();$('solte').classList.add('sobre')});
-addEventListener('dragleave',e=>{if(!e.relatedTarget)$('solte').classList.remove('sobre')});
-addEventListener('drop',e=>{e.preventDefault();$('solte').classList.remove('sobre');if(e.dataTransfer.files.length)receber([...e.dataTransfer.files])});
-
-// ---------- tela: portador ----------
-function portador(){
-  const{fs,total}=folhasPortador();
-  $('p_previa').replaceChildren(...fs.slice(0,6));
-  if(!total)$('p_previa').append(el('p','Informe a quantidade de alguma filial para ver as etiquetas.'));
-  if(fs.length>6)$('p_previa').append(el('p',`E mais ${fs.length-6} folhas.`));
-  $('p_imprimir').textContent=total?`Imprimir ${total} ${total==1?'volume':'volumes'} (${fs.length} ${fs.length==1?'folha':'folhas'})`:'Imprimir';
-  $('p_imprimir').disabled=!total;
-}
-function linhasPortador(){
-  $('linhas').replaceChildren(...D.portador.map((b,i)=>{
-    const d=el('div',null,'linha'),n=el('input'),q=el('input');
-    n.id='p_n'+i;n.value=b.nome;n.placeholder='Nome da filial';n.setAttribute('aria-label','Nome da filial');n.oninput=()=>{b.nome=n.value;guardar();portador()};
-    q.id='p_q'+i;q.type='number';q.min=0;q.max=999;q.value=b.qtd;q.setAttribute('aria-label','Volumes para '+b.nome);
-    q.onfocus=()=>q.select();q.oninput=()=>{b.qtd=inteiro(q.value,0);guardar();portador()};
-    q.onkeydown=e=>{if(e.key=='Enter'){const p=$('p_q'+(i+1));p?p.focus():$('p_imprimir').focus();e.preventDefault()}};
-    d.append(n,q,botao('Remover',()=>{if(b.nome&&!confirm(`Remover a filial ${b.nome}?`))return;D.portador.splice(i,1);guardar();linhasPortador()}));return d;
-  }));portador();
-}
-$('p_add').onclick=()=>{D.portador.push({nome:'',qtd:0});guardar();linhasPortador();$('p_n'+(D.portador.length-1)).focus()};
-const todas=q=>{D.portador.forEach(b=>b.qtd=q);guardar();linhasPortador()};
-$('p_zerar').onclick=()=>todas(0);
-$('p_aplicar').onclick=()=>todas(inteiro($('p_todas').value,0));
-$('p_empresa').value=D.empresa;$('p_empresa').oninput=()=>{D.empresa=$('p_empresa').value;guardar();portador()};
-function imprimirPortador(){
-  const{fs}=folhasPortador();if(!fs.length)return;
-  if(D.portador.some(b=>b.qtd>0&&!b.nome.trim())&&!confirm('Há uma filial sem nome. Imprimir mesmo assim?'))return;
-  mandar(fs);
-}
-$('p_imprimir').onclick=imprimirPortador;
-
-// ---------- tela: cadastros ----------
-function item(texto,...bs){const d=el('div',null,'linha');d.append(el('span',texto),...bs);return d}
-// Lê o texto copiado da tela "Destinatários" do site. Só entra quem tem CPF/CNPJ seguido de CEP e cidade.
-function lerDestinatarios(texto){
-  const icone=/^(search|phone|call|smartphone|mail|email|edit|delete|close|add|home|place|person|group|editar|excluir|brasil|\w+_\w+)$/i;
-  const t=texto.replace(/\r/g,'').replace(/[\u00a0\t]+/g,' '),ms=[...t.matchAll(/\b(?:CPF|CNPJ)\s*:\s*([\dA-Z.\/*-]+)/g)],bons=[],ruins=[];
-  ms.forEach((m,i)=>{
-    const linhas=s=>s.split('\n').map(x=>x.trim()).filter(x=>x&&!icone.test(x));
-    const nome=(linhas(t.slice(i?ms[i-1].index+ms[i-1][0].length:0,m.index)).pop()||'').replace(/\s+/g,' ');
-    const b=t.slice(m.index+m[0].length,ms[i+1]?.index).match(/CEP\s*:?\s*(\d{5}-?\d{3})([\s\S]*?)\/\s*([A-Z]{2})[ ]*(?:\n|$)/);
-    if(!b)return;
-    const resto=t.slice(m.index+m[0].length+b.index+b[0].length,ms[i+1]?.index),tel=(resto.match(/\(\d{2}\)\s*\d{4,5}-?\d{4}/)||[''])[0];
-    if(!nome||!docValido(m[1])){ruins.push(nome||m[1]);return}
-    const l=linhas(b[2]);let c=l.pop()||'';
-    while(!/ - /.test(c)&&l.length)c=l.pop()+' '+c;
-    const k=c.lastIndexOf(' - '),bairro=k<0?'':c.slice(0,k).trim(),cidade=c.slice(k<0?0:k+3).trim();
-    const rua=l.join(', ').replace(/,\s*,/g,',').replace(/\bsem n[úu]mero\b/i,'S/N').replace(/\s+/g,' ');
-    bons.push(ficha({nome,doc:docFormatado(m[1]),cep:cepFormatado(b[1]),end:rua+(bairro?' - '+bairro:''),cid:`${cidade} - ${b[3]}`,rem:'pf',tel:telFormatado(tel)}));
-  });
-  return{bons,ruins};
-}
-function importar(texto){
-  const{bons,ruins}=lerDestinatarios(texto),porDoc=new Map(D.clientes.map(c=>[limpo(c.doc),c]));
-  const fixos=new Set([...D.filiais,...Object.values(D.rems)].map(x=>limpo(x.doc))),novos=new Map;let ja=0,rep=0,fil=0,tels=0;
-  for(const c of bons){
-    const d=limpo(c.doc);
-    if(fixos.has(d))fil++;
-    else if(porDoc.has(d)){ja++;const x=porDoc.get(d);if(!x.tel&&c.tel){x.tel=c.tel;tels++}}
-    else if(novos.has(d)){rep++;const x=novos.get(d),y=c.end.length>x.end.length?c:x;y.tel=y.tel||x.tel||c.tel;novos.set(d,y)}
-    else novos.set(d,c);
-  }
-  D.clientes.push(...novos.values());guardar();listaClientes();
-  const r=[];
-  if(!bons.length&&!ruins.length)r.push('Não encontrei destinatários nesse texto. Copie a tela Destinatários do site da DC-e.');
-  else{
-    r.push(`Clientes novos: ${novos.size}.`);
-    if(ja)r.push(`Já estavam salvos: ${ja}.`+(tels?` Telefones acrescentados: ${tels}.`:''));
-    if(rep)r.push(`Cadastros repetidos no site: ${rep}. Ficou o endereço mais completo.`);
-    if(fil)r.push(`Já são filiais ou remetentes: ${fil}.`);
-    if(ruins.length)r.push(`Não importados, com CPF ou CNPJ inválido: ${ruins.join(', ')}.`);
-    $('c_cola').value='';
-  }
-  $('c_res').textContent=r.join('\n');
-}
-$('c_importar').onclick=()=>importar($('c_cola').value);
-// Ao colar, importa direto, sem desenhar milhares de linhas no quadro.
-$('c_cola').addEventListener('paste',e=>{const t=e.clipboardData?.getData('text/plain');if(t){e.preventDefault();importar(t)}});
-function listaClientes(){
-  $('c_total').textContent=D.clientes.length?`${D.clientes.length} ${D.clientes.length==1?'cliente salvo':'clientes salvos'}.${D.clientes.length>100?' A lista mostra até 100; use a busca.':''}`:'';
-  const l=buscar($('c_busca').value,100);
-  $('c_clientes').replaceChildren(...(l.length?l.map(c=>item(`${c.nome} · ${c.doc} · ${c.cid}`,botao('Usar',()=>{trocarAba('envio');incluir([deCliente(c)])}),botao('Excluir',()=>{if(confirm(`Excluir ${c.nome}?`)){D.clientes.splice(D.clientes.indexOf(c),1);guardar();listaClientes()}}))):[el('p','Nenhum cliente encontrado.')]));
-}
-function cadastros(){
-  $('c_apoio').replaceChildren(...(D.apoio.length?D.apoio.map(c=>item(`${c.nome} · ${c.cid} · ${c.tel}`,botao('Usar',()=>{trocarAba('apoio');incluir([deApoio(c)])}),botao('Excluir',()=>{if(confirm(`Excluir ${c.nome}?`)){D.apoio.splice(D.apoio.indexOf(c),1);guardar();cadastros()}}))):[el('p','Nenhum ainda.')]));
-  $('c_filiais').replaceChildren(...D.filiais.map((f,i)=>item(`${f.filial} · ${f.nome||'falta o nome'} · ${f.envio||'falta o envio'}`,botao('Editar',()=>{trocarAba('envio');incluir([deFilial(f)])}),botao('Excluir',()=>{if(confirm(`Excluir a filial ${f.filial}?`)){D.filiais.splice(i,1);guardar();cadastros();desenhar()}}))));
-  $('c_transp').replaceChildren(...D.transp.map((n,i)=>item(n,botao('Subir',()=>{if(i){D.transp.splice(i-1,0,...D.transp.splice(i,1));guardar();cadastros();desenhar()}}),botao('Excluir',()=>{D.transp.splice(i,1);guardar();cadastros();desenhar()}))));
-  $('c_rems').replaceChildren(...Object.entries(D.rems).map(([k,r])=>{
-    const g=el('div',null,'grade');g.style.marginBottom='20px';
-    for(const[c,n,w]of[['nome','Nome',''],['doc','CPF ou CNPJ','m'],['cep','CEP','m'],['end','Endereço',''],['bairro','Bairro','m'],['cid','Cidade - UF','m']]){
-      const l=el('label',n,w),i=el('input');i.id=`r_${k}_${c}`;i.value=r[c];i.oninput=()=>{r[c]=i.value;guardar();desenhar()};l.append(i);g.append(l);
-    }return g}));
-  listaClientes();
-}
-$('c_busca').oninput=listaClientes;
-$('c_novat').onsubmit=e=>{e.preventDefault();const n=$('c_nomet').value.trim().toUpperCase();if(n&&!D.transp.some(t=>simples(t)==simples(n)))D.transp.push(n);$('c_nomet').value='';guardar();cadastros();desenhar()};
-$('copia').onclick=()=>{
-  const d=new Date,a=el('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({tipo:CHAVE,...D},null,1)],{type:'application/json'}));
-  a.download=`cadastros-etiquetas-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
-  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('c_msg').textContent='Cópia salva na pasta de downloads.';
-};
-// Carregar uma cópia junta os cadastros: o que vem do arquivo prevalece e nada é apagado.
-$('arqcopia').onchange=async ev=>{
-  const f=ev.target.files[0];if(!f)return;
-  try{
-    const n=JSON.parse(await f.text());if(n.tipo!=CHAVE)throw 0;
-    const txt=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,String(v??'')])),arr=x=>Array.isArray(x)?x:[];
-    const cs=arr(n.clientes).map(txt).map(ficha),fi=arr(n.filiais).map(txt).map(x=>({filial:x.filial||x.cid||'Filial',...ficha(x)}));
-    D.clientes=[...cs,...D.clientes.filter(c=>!cs.some(x=>limpo(x.doc)==limpo(c.doc)))];
-    D.filiais=[...fi,...D.filiais.filter(c=>!fi.some(x=>simples(x.filial)==simples(c.filial)))];
-    const ap=arr(n.apoio).map(txt).map(c=>({nome:c.nome||'',cid:c.cid||'',tel:c.tel||'',casa:c.casa||''}));
-    D.apoio=[...ap,...D.apoio.filter(c=>!ap.some(x=>simples(x.nome+x.cid)==simples(c.nome+c.cid)))];
-    for(const t of arr(n.transp).map(String))if(!D.transp.some(x=>simples(x)==simples(t)))D.transp.push(t);
-    for(const b of arr(n.portador).map(txt))if(!D.portador.some(x=>simples(x.nome)==simples(b.nome)))D.portador.push({nome:b.nome||'',qtd:0});
-    for(const k in D.rems)if(n.rems?.[k])Object.assign(D.rems[k],txt(n.rems[k]));
-    if(typeof n.entregadora=='string'&&n.entregadora)$('entregadora').value=D.entregadora=n.entregadora;
-    guardar();cadastros();linhasPortador();abrir(atual);$('c_msg').textContent='Cadastros carregados.';
-  }catch{$('erro').textContent=`${f.name}: este arquivo não é uma cópia dos cadastros.`}
-  ev.target.value='';
-};
-
-// ---------- abas ----------
-const TIPOS=['envio','apoio','retirada'];
-function marcarAba(a){for(const b of $('abas').children)b.setAttribute('aria-pressed',b.dataset.aba==a)}
-function trocarAba(a){
-  const etq=TIPOS.includes(a);
-  $('envio_aba').hidden=!etq;$('portador_aba').hidden=a!='portador';$('cadastros_aba').hidden=a!='cadastros';
-  $('erro').textContent='';$('busca').value='';$('achados').replaceChildren();marcarAba(a);
-  if(etq){
-    // Volta à última etiqueta deste tipo que ainda não foi impressa; se não houver, abre uma nova.
-    const i=lista[atual]?.tipo==a?atual:lista.findLastIndex(e=>e.tipo==a&&!e.impressa);
-    i>=0?abrir(i):incluir([nova({tipo:a})]);
-  }else if(a=='portador'){linhasPortador();$('p_q0')?.focus()}else cadastros();
-}
-for(const b of $('abas').children)b.onclick=()=>trocarAba(b.dataset.aba);
-addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='p'){e.preventDefault();if(!$('envio_aba').hidden)imprimir(aImprimir());else if(!$('portador_aba').hidden)imprimirPortador()}
-});
-trocarAba('envio');
+/*APP*/
 }
 </script>
 </body>
