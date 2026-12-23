@@ -16,6 +16,8 @@ function carregar(bruto){
   const s=JSON.parse(bruto);if(!s||typeof s!='object')throw 0;
   const n={...structuredClone(PADRAO),...s};
   for(const k of['filiais','clientes','transp','portador','apoio'])if(!Array.isArray(n[k]))n[k]=[];
+  // Dados antigos podem não ter todos os remetentes ou campos.
+  n.rems=Object.fromEntries(Object.entries(PADRAO.rems).map(([k,v])=>[k,{...v,...s.rems?.[k]}]));
   D=n;
 }
 {

@@ -44,15 +44,15 @@ async function gravar(){
 }
 // Lê os arquivos que mudaram desde a última vez.
 async function ler(tudo){
-  const r=[];let n=0,meu=false;
+  const r=[],marcas=[];let n=0,meu=false;
   for await(const[nome,h]of pasta.entries()){
     if(h.kind!='file'||!nome.startsWith(PREFIXO)||!nome.endsWith('.json'))continue;
     n++;const eu=nome==PREFIXO+M?.pc+'.json';if(eu)meu=true;if(eu&&!tudo)continue;
     const f=await h.getFile(),marca=f.lastModified+'/'+f.size;if(!tudo&&lidos.get(nome)==marca)continue;
     // Arquivo pela metade (outro computador ainda gravando): tenta de novo na próxima leitura.
-    try{const j=JSON.parse(await f.text());if(j.tipo=='etiquetas-rede'&&j.itens&&typeof j.itens=='object'){r.push(j);lidos.set(nome,marca)}}catch{}
+    try{const j=JSON.parse(await f.text());if(j.tipo=='etiquetas-rede'&&j.itens&&typeof j.itens=='object'){r.push(j);marcas.push([nome,marca])}}catch{}
   }
-  pcs=n+(meu?0:1);return{r,meu};
+  pcs=n+(meu?0:1);return{r,meu,lidas:()=>marcas.forEach(m=>lidos.set(...m))};
 }
 function mesclar(arqs){
   if(!arqs.length)return false;
@@ -102,10 +102,16 @@ function sincronizar(grava){
   return vez=vez.then(async()=>{
     if(!pasta)return;
     try{
-      const{r,meu}=await ler();
+      const{r,meu,lidas}=await ler();
       if(r.length){
-        const antes=M.t;anotarMudancas();
-        if(mesclar(r)){const n=apagados.size;anotarMudancas();if(n)grava=true;salvarLocal();atualizarTela()}else if(M.t!=antes)salvarM();
+        anotarMudancas();if(!salvarLocal())throw 0;
+        let mudou;
+        try{mudou=mesclar(r)}
+        // Se a junção falhar no meio, volta ao que estava salvo; os arquivos serão lidos de novo.
+        catch(e){apagados.clear();carregar(localStorage.getItem(CHAVE));lerM();tirarSombra();throw e}
+        if(mudou){const n=apagados.size;anotarMudancas();if(n)grava=true}
+        if(!salvarLocal())throw 0;
+        lidas();if(mudou)atualizarTela();
       }
       if(grava||falta||!meu){falta=false;try{await gravar()}catch(e){falta=true;throw e}}
       situ='ok';
