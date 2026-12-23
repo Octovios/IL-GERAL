@@ -61,7 +61,7 @@ section.bloco:has(#solte){padding:0;border:0;background:none}
 #arquivo,#arqcopia{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
 .botao:focus-within{outline:3px solid var(--rosa);outline-offset:2px}
 #inicio{background:var(--rosa2);border:1px solid #e3a9bf;border-radius:14px;padding:16px 18px;margin-bottom:18px}
-#inicio button{margin-top:10px;display:flex}
+
 #erro{background:#fdecee;border:1px solid #eeb0b9;border-radius:12px;padding:12px 16px;color:#8c0019;font-weight:600;white-space:pre-line;margin:0 0 16px}#erro:empty{display:none}
 .acoes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .linha{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linha)}

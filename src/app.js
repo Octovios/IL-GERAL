@@ -357,7 +357,12 @@ function lembrar(e){
 }
 
 // ---------- tela: envio ----------
-const temRemetente=()=>Object.values(D.rems).some(r=>r.nome.trim());
+// Na etiqueta de envio, confere o remetente dela; nas outras telas, se há algum cadastrado.
+function temRemetente(){
+  const e=lista[atual];
+  if(!$('envio_aba').hidden&&e?.tipo=='envio')return!!(D.rems[e.rem]||D.rems.pf).nome.trim();
+  return Object.values(D.rems).some(r=>r.nome.trim());
+}
 function desenhar(){
   if(!lista.length)return;
   $('inicio').hidden=temRemetente();
@@ -442,7 +447,8 @@ function sugerir(){
 $('busca').addEventListener('input',acharCliente);
 $('busca').addEventListener('keydown',e=>{if(e.key=='Enter')$('achados').querySelector('button')?.click()});
 $('imprimir').onclick=()=>imprimir(aImprimir());
-$('irinicio').onclick=()=>{trocarAba('ajustes');$('arqcopia').click()};
+$('irinicio').onclick=()=>$('arqcopia').click();
+$('digitarrem').onclick=()=>{const k=D.rems[lista[atual]?.rem]?lista[atual].rem:'pf';trocarAba('ajustes');$(`r_${k}_nome`).focus()};
 $('soesta').onclick=()=>imprimir(modo=='comp'?lista.filter(x=>x.tipo=='envio'&&!vazia(x)):[lista[atual]]);
 for(const b of $('modos').children)b.onclick=()=>{modo=b.dataset.modo;desenhar()};
 for(const k of['entregadora','formato']){$(k).value=D[k];$(k).addEventListener('input',()=>{D[k]=$(k).value;guardar();desenhar()})}
@@ -597,9 +603,9 @@ function ajustes(){
   $('c_filiais').replaceChildren(...D.filiais.map((f,i)=>item(`${f.filial} · ${f.nome||'falta o nome'} · ${f.envio||'falta o envio'}`,botao('Editar',()=>{trocarAba('envio');incluir([deFilial(f)])}),botao('Excluir',()=>excluir(D.filiais,f,'Filial '+f.filial,ajustes)))));
   $('c_transp').replaceChildren(...D.transp.map((n,i)=>item(n,botao('Subir',()=>{if(i){D.transp.splice(i-1,0,...D.transp.splice(i,1));guardar();ajustes()}}),botao('Excluir',()=>excluir(D.transp,n,n,ajustes)))));
   $('c_rems').replaceChildren(...Object.entries(D.rems).map(([k,r])=>{
-    const g=el('div',null,'grade');g.style.marginBottom='20px';
+    const g=el('div',null,'grade');g.style.marginBottom='20px';g.append(el('b',k=='pf'?'Envios para clientes':'Envios para filiais'));
     for(const[c,n,w]of[['nome','Nome',''],['doc','CPF ou CNPJ','m'],['cep','CEP','m'],['end','Endereço',''],['bairro','Bairro','m'],['cid','Cidade - UF','m']]){
-      const l=el('label',n,w),i=el('input');i.id=`r_${k}_${c}`;i.value=r[c];i.oninput=()=>{r[c]=i.value;guardar();$('inicio').hidden=temRemetente()};l.append(i);g.append(l);
+      const l=el('label',n,w),i=el('input');i.id=`r_${k}_${c}`;i.value=r[c];i.oninput=()=>{r[c]=i.value;guardar()};i.onchange=()=>$('inicio').hidden=temRemetente();l.append(i);g.append(l);
     }return g}));
 }
 $('c_busca').oninput=()=>{mostrar=60;telaClientes()};
@@ -632,10 +638,10 @@ $('arqcopia').onchange=async ev=>{
     D.apoio=arr(n.apoio).map(txt);juntarApoio();
     for(const t of arr(n.transp).map(String))if(!D.transp.some(x=>simples(x)==simples(t)))D.transp.push(t);
     for(const b of arr(n.portador).map(txt))if(!D.portador.some(x=>simples(x.nome)==simples(b.nome)))D.portador.push({nome:b.nome||'',qtd:0});
-    for(const k in D.rems)if(n.rems?.[k])Object.assign(D.rems[k],txt(n.rems[k]));
+    for(const k in D.rems)if(n.rems?.[k])for(const[c,v]of Object.entries(txt(n.rems[k])))if(v.trim())D.rems[k][c]=v; // campo vazio na cópia não apaga o que já existe
     if(typeof n.entregadora=='string'&&n.entregadora)$('entregadora').value=D.entregadora=n.entregadora;
     if(guardar())avisar(`Cadastros carregados: ${D.clientes.length} clientes e ${D.filiais.length} filiais.`);$('erro').textContent='';
-    $('inicio').hidden=temRemetente();ajustes();estadoCopia();
+    ajustes();desenhar();$('inicio').hidden=temRemetente();estadoCopia();
   }catch{$('erro').textContent=`${f.name}: este arquivo não é uma cópia dos cadastros.`}
   ev.target.value='';
 };
