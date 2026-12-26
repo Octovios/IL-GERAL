@@ -16,6 +16,8 @@ Deixa clientes, filiais e remetentes iguais em todos os computadores do setor, s
 
 Comece pelo computador que tem os cadastros mais completos.
 
+Não use janela anônima: nela, o navegador esquece a pasta e os cadastros ao fechar.
+
 ## O que esperar
 
 - As mudanças chegam aos outros computadores em poucos segundos.

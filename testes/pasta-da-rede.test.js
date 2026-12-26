@@ -151,7 +151,11 @@ test('pasta lembrada ao reabrir, com o recurso real do navegador', async () => {
       FileSystemHandle.prototype.queryPermission = async () => sessionStorage.permissao || 'granted';
       FileSystemHandle.prototype.requestPermission = async () => (sessionStorage.permissao = 'granted');
     });
-  const p = await ambiente.abrir({ cadastros: { clientes: [cliente('Ana Exemplo')] }, antes });
+  const p = await ambiente.abrir({
+    cadastros: { clientes: [cliente('Ana Exemplo')] },
+    antes,
+    perfilNormal: true,
+  });
   await aba(p, 'ajustes');
   await p.click('#r_escolher');
   await p.waitForSelector('#sinc.ok');
