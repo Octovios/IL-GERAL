@@ -1,6 +1,7 @@
 // Recursos comuns dos testes. Todos os nomes, documentos e endereços são fictícios.
 const fs = require('node:fs');
 const http = require('node:http');
+const os = require('node:os');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
@@ -58,11 +59,23 @@ async function servir() {
 // Liga servidor e navegador para um arquivo de teste e devolve "abrir", que simula um computador novo.
 async function preparar() {
   const servidor = await servir();
-  const navegador = await chromium.launch();
+  // Chrome completo, o mesmo de quem usa; o padrão do Playwright é uma versão reduzida.
+  const navegador = await chromium.launch({ channel: 'chromium' });
   const erros = [];
+  const perfis = [];
 
-  async function abrir({ cadastros, antes, argumento } = {}) {
-    const contexto = await navegador.newContext({ viewport: { width: 1280, height: 900 } });
+  // Os contextos comuns equivalem a uma janela anônima. Nela, o Chrome pode fechar sozinho ao recuperar uma
+  // pasta lembrada; por isso, esse caso usa um perfil gravado em disco, como o de quem usa o sistema.
+  async function abrirPerfil(opcoes) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'perfil-'));
+    const contexto = await chromium.launchPersistentContext(dir, { channel: 'chromium', ...opcoes });
+    perfis.push({ contexto, dir });
+    return contexto;
+  }
+
+  async function abrir({ cadastros, antes, perfilNormal } = {}) {
+    const tela = { viewport: { width: 1280, height: 900 } };
+    const contexto = perfilNormal ? await abrirPerfil(tela) : await navegador.newContext(tela);
     contexto.setDefaultTimeout(10000);
     await contexto.addInitScript(() => {
       window.impressoes = [];
@@ -78,7 +91,7 @@ async function preparar() {
         localStorage.setItem('etiquetas-il', texto);
       }, JSON.stringify(cadastros));
     }
-    if (antes) await antes(contexto, argumento);
+    if (antes) await antes(contexto);
     const pagina = await contexto.newPage();
     pagina.on('pageerror', (e) => erros.push(e.message));
     await pagina.goto(servidor.url);
@@ -86,6 +99,10 @@ async function preparar() {
   }
 
   const encerrar = async () => {
+    for (const { contexto, dir } of perfis) {
+      await contexto.close();
+      fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
+    }
     await navegador.close();
     servidor.parar();
   };
