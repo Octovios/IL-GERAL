@@ -11,7 +11,7 @@
     "montar": "node scripts/montar.js",
     "formatar": "prettier --write .",
     "verificar": "prettier --check . && node scripts/montar.js --conferir && node scripts/montar.js --codigo .verificacao/codigo.js && eslint .verificacao/codigo.js sw.js scripts testes",
-    "testar": "node --test testes/",
+    "testar": "node --test testes/*.test.js",
     "test": "npm run verificar && npm run testar"
   },
   "devDependencies": {

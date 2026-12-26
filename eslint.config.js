@@ -14,5 +14,10 @@ module.exports = [
     files: ['scripts/**', 'testes/**', 'eslint.config.js'],
     languageOptions: { sourceType: 'commonjs', globals: { ...globals.node, ...globals.browser } },
   },
-  { rules: { 'no-empty': ['error', { allowEmptyCatch: true }] } },
+  {
+    rules: {
+      'no-empty': ['error', { allowEmptyCatch: true }],
+      'no-unused-vars': ['error', { ignoreRestSiblings: true }],
+    },
+  },
 ];

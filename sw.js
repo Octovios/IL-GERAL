@@ -1,10 +1,22 @@
 // Busca sempre a versão nova; sem internet (ou após 6 s sem resposta), usa a última que abriu.
-const CACHE = 'etiquetas-v1';
+const CACHE = 'etiquetas-v2';
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './manifest.webmanifest', './icone-192.png'])));
+  e.waitUntil(
+    caches.open(CACHE).then((c) => c.addAll(['./', './manifest.webmanifest', './icones/icone-192.png'])),
+  );
 });
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+// O endereço é dividido com outros sites: só apaga versões antigas deste sistema.
+self.addEventListener('activate', (e) =>
+  e.waitUntil(
+    caches
+      .keys()
+      .then((l) =>
+        Promise.all(l.filter((n) => n.startsWith('etiquetas-v') && n != CACHE).map((n) => caches.delete(n))),
+      )
+      .then(() => self.clients.claim()),
+  ),
+);
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method != 'GET' || u.origin != location.origin) return;

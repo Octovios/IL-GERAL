@@ -1,0 +1,47 @@
+#impressao {
+  display: none;
+}
+@media print {
+  body {
+    display: block;
+    background: #fff;
+    min-height: 0;
+  }
+  aside,
+  main,
+  dialog,
+  #avisos {
+    display: none !important;
+  }
+  #impressao {
+    display: block;
+  }
+  .folha {
+    width: 100mm;
+    height: 149.5mm;
+    aspect-ratio: auto;
+    break-after: page;
+    break-inside: avoid;
+  }
+  .comp.et {
+    width: 100mm;
+    height: 149.5mm;
+    aspect-ratio: auto;
+    break-after: page;
+  }
+  .comp.a4 {
+    width: 210mm;
+    height: 148mm;
+    aspect-ratio: auto;
+    break-inside: avoid;
+  }
+  .comp.a4:nth-child(odd) {
+    border-bottom: 0.3mm dashed #000;
+  }
+  .comp.a4:nth-child(even) {
+    break-after: page;
+  }
+  #impressao > :last-child {
+    break-after: auto;
+  }
+}

@@ -1,0 +1,268 @@
+/* Etiqueta: as medidas são proporcionais à largura, então a prévia é igual à impressão. */
+.folha {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100/149.5;
+  background: #fff;
+  color: #000;
+  overflow: hidden;
+  container-type: inline-size;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.previa .folha {
+  box-shadow:
+    0 1px 2px #0002,
+    0 12px 32px -12px #0004;
+  margin-bottom: 14px;
+  border-radius: 3px;
+}
+.txt {
+  position: absolute;
+  inset: 0;
+  padding: 5cqw 5.5cqw 3cqw;
+  font-size: calc(5.9cqw * var(--k, 1));
+  line-height: 1.18;
+}
+.txt p {
+  margin: 0 0 0.38em;
+  overflow-wrap: anywhere;
+}
+/* Rótulo e valor em colunas: se um endereço longo quebrar, não volta para baixo do rótulo. */
+.txt .cp {
+  display: flex;
+  gap: 0.28em;
+}
+.cp u {
+  flex: none;
+}
+.cp span {
+  flex: 1;
+}
+.cp.um span {
+  white-space: nowrap;
+}
+.txt h3 {
+  font-size: 1.05em;
+  margin: 0 0 0.4em;
+  text-decoration: underline;
+}
+.txt u {
+  text-underline-offset: 0.1em;
+}
+.rem {
+  font-size: 0.72em;
+  border-bottom: 0.6cqw solid #000;
+  padding: 0 0 0.5em;
+  margin-bottom: 0.7em;
+}
+.rem p {
+  margin-right: 22cqw;
+}
+.txt .vol {
+  font-size: 1.9em;
+  text-align: center;
+  margin: 0.25em 0 0;
+  line-height: 1;
+}
+.simp {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: calc(7.4cqw * var(--k, 1));
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+.simp img {
+  width: 22cqw;
+  margin: 0 auto 4cqw;
+  display: block;
+}
+.simp p {
+  margin: 0 0 0.75em;
+}
+.simp .um span {
+  display: block;
+  white-space: nowrap;
+}
+.simp .tel {
+  font-size: 1.2em;
+}
+.simp .vol {
+  font-size: 1.5em;
+  margin: 0;
+}
+.folha > img {
+  position: absolute;
+  right: 5cqw;
+  top: 5cqw;
+  width: 20cqw;
+}
+.meia {
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4cqw 6cqw;
+  gap: 1.8cqw;
+  overflow: hidden;
+  line-height: 1.12;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+.meia img {
+  width: 17cqw;
+  margin-bottom: 1cqw;
+}
+.meia b {
+  font-size: 8cqw;
+  overflow-wrap: anywhere;
+}
+.meia span {
+  font-size: 6.2cqw;
+}
+.meia i {
+  font-style: normal;
+  font-size: 9cqw;
+}
+/* Comprovante de entrega */
+.comp {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  color: #000;
+  overflow: hidden;
+  container-type: inline-size;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+}
+.comp.a4 {
+  aspect-ratio: 210/148;
+}
+.comp.et {
+  aspect-ratio: 100/149.5;
+}
+.previa .comp {
+  box-shadow:
+    0 1px 2px #0002,
+    0 12px 32px -12px #0004;
+  border-radius: 3px;
+}
+.cc {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.a4 .cc {
+  padding: 4cqw 5cqw 3cqw;
+  font-size: calc(1.85cqw * var(--k, 1));
+  gap: 1.1cqw;
+}
+.et .cc {
+  padding: 4cqw 4.5cqw 3cqw;
+  font-size: calc(3.35cqw * var(--k, 1));
+  gap: 1.7cqw;
+}
+.cc p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  border-bottom: 0.22em solid #000;
+  padding-bottom: 0.5em;
+}
+.topo img {
+  height: 4.2em;
+}
+.topo div {
+  flex: 1;
+}
+.topo h3 {
+  margin: 0;
+  font-size: 1.55em;
+  line-height: 1.05;
+}
+.partes {
+  display: grid;
+  gap: 0.7em 1.6em;
+}
+.a4 .partes {
+  grid-template-columns: 1fr 1fr;
+}
+.partes h4,
+.receb h4 {
+  margin: 0 0 0.15em;
+  font-size: 1.05em;
+  text-transform: uppercase;
+}
+.partes .n {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.partes p {
+  text-transform: uppercase;
+}
+.receb {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5em;
+  border: 0.14em solid #000;
+  padding: 0.7em 0.9em;
+}
+.campo {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4em;
+}
+.campo i {
+  flex: 1;
+  border-bottom: 0.1em solid #000;
+  min-height: 1.75em;
+  font-style: normal;
+}
+.campo b,
+.campo span {
+  flex: none;
+}
+.cx {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 0.12em solid #000;
+  vertical-align: -0.12em;
+  margin-right: 0.3em;
+}
+.par {
+  display: grid;
+  gap: 0.5em 1.4em;
+}
+.a4 .par {
+  grid-template-columns: 1fr 1fr;
+}
+.assin {
+  display: grid;
+  grid-template-columns: 1fr 2.6fr;
+  gap: 1.6em;
+  text-align: center;
+}
+.assin p {
+  border-top: 0.12em solid #000;
+  margin-top: 3.1em;
+  padding-top: 0.2em;
+}
+.et .assin {
+  gap: 1em;
+}
+.et .assin p {
+  margin-top: 2.6em;
+}
