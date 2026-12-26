@@ -58,7 +58,8 @@ async function servir() {
 // Liga servidor e navegador para um arquivo de teste e devolve "abrir", que simula um computador novo.
 async function preparar() {
   const servidor = await servir();
-  const navegador = await chromium.launch();
+  // Chrome completo, o mesmo de quem usa; o padrão do Playwright é uma versão reduzida.
+  const navegador = await chromium.launch({ channel: 'chromium' });
   const erros = [];
 
   async function abrir({ cadastros, antes, argumento } = {}) {
