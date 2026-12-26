@@ -2,6 +2,7 @@
 
 // scripts/montar.js troca as duas marcas pelo logo e pelo conteúdo de padrao.json.
 const LOGO = '/*LOGO*/';
+/** @type {Cadastros} */
 const PADRAO = '/*PADRAO*/';
 // Controle do cadastro compartilhado (rede.js); null = só neste navegador.
 let controle = null;

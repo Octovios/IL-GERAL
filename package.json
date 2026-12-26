@@ -10,15 +10,19 @@
   "scripts": {
     "montar": "node scripts/montar.js",
     "formatar": "prettier --write .",
-    "verificar": "prettier --check . && node scripts/montar.js --conferir && node scripts/montar.js --codigo .verificacao/codigo.js && eslint .verificacao/codigo.js sw.js scripts testes",
+    "verificar": "tsc && prettier --check . && node scripts/montar.js --conferir && node scripts/montar.js --codigo .verificacao/codigo.js && eslint .verificacao/codigo.js sw.js scripts testes",
     "testar": "node --test testes/*.test.js",
-    "test": "npm run verificar && npm run testar"
+    "test": "npm run verificar && npm run testar",
+    "tipos": "tsc",
+    "acompanhar": "tsc --watch --preserveWatchOutput",
+    "testar:regras": "node --test testes/regras.test.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
     "eslint": "^9.0.0",
     "globals": "^16.0.0",
     "playwright": "1.63.0",
-    "prettier": "^3.0.0"
+    "prettier": "^3.0.0",
+    "typescript": "^5.9.3"
   }
 }

@@ -5,6 +5,7 @@
 //   node scripts/montar.js --codigo ARQ     grava só o JavaScript reunido (usado pela verificação de código)
 const fs = require('node:fs');
 const path = require('node:path');
+const { lerCodigo } = require('./ler-codigo');
 
 const RAIZ = path.join(__dirname, '..');
 const SRC = path.join(RAIZ, 'src');
@@ -46,7 +47,7 @@ function trocar(modelo, trocas) {
 }
 
 function codigo() {
-  const junto = CODIGO.map((n) => texto(`js/${n}.js`)).join('\n');
+  const junto = CODIGO.map((n) => lerCodigo(n)).join('\n');
   return trocar(junto, {
     "'/*PADRAO*/'": texto('padrao.json').trim(),
     '/*LOGO*/': `data:image/png;base64,${base64('imagens/logo.png')}`,

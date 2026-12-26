@@ -1,5 +1,7 @@
 # Etiquetas IL
 
+> **Cópia de estudo em TypeScript.** O site no ar usa o ramo `main`. Comece pelo [guia da migração](docs/typescript.md).
+
 Sistema web para o setor de envios: cria etiquetas térmicas e comprovantes de entrega a partir do PDF da DC-e e guarda o cadastro de clientes.
 
 **[Abrir o sistema](https://octovios.github.io/IL-GERAL/)**
