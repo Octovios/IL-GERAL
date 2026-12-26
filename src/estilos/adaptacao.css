@@ -1,0 +1,81 @@
+@media (max-width: 1080px) {
+  .duas,
+  .cad {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lado {
+    position: static;
+  }
+  .previa {
+    max-width: 380px;
+  }
+}
+@media (max-width: 860px) {
+  body {
+    display: block;
+  }
+  aside {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    overflow: visible;
+  }
+  aside > img {
+    width: 38px;
+    margin: 0;
+    flex: none;
+  }
+  #copiastatus {
+    display: none;
+  }
+  nav {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav button {
+    width: auto;
+    white-space: nowrap;
+    flex: none;
+  }
+  main {
+    padding-top: 20px;
+  }
+  h1 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 520px) {
+  .grade > .m,
+  .grade > .d,
+  .grade > .p {
+    grid-column: span 6;
+  }
+  .linha {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  dialog[open] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media screen {
+  section.bloco:has(#filiais:empty) {
+    display: none;
+  }
+  .linha > label:has(input) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
