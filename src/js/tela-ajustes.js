@@ -31,7 +31,6 @@ function ajustes() {
   $('c_rems').replaceChildren(
     ...Object.entries(dados.rems).map(([k, r]) => {
       const g = el('div', null, 'grade');
-      g.style.marginBottom = '20px';
       g.append(el('b', k == 'pf' ? 'Envios para clientes' : 'Envios para filiais'));
       for (const [c, n, w] of [
         ['nome', 'Nome', ''],

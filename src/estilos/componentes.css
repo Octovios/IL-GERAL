@@ -266,12 +266,25 @@ section.bloco:has(#solte) {
   gap: 8px;
   margin: 14px 0;
 }
+.faixa .acoes {
+  margin-bottom: 0;
+}
+.lado > .acoes {
+  margin-top: 0;
+}
+.lado > .chips,
+.lado > .grade {
+  margin-bottom: 12px;
+}
 .linha {
   display: flex;
   gap: 8px;
   align-items: center;
   padding: 8px 0;
   border-bottom: 1px solid var(--linha);
+}
+.linha.sem-borda {
+  border: 0;
 }
 .linha > :first-child {
   flex: 1;

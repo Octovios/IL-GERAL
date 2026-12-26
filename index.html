@@ -463,12 +463,25 @@ section.bloco:has(#solte) {
   gap: 8px;
   margin: 14px 0;
 }
+.faixa .acoes {
+  margin-bottom: 0;
+}
+.lado > .acoes {
+  margin-top: 0;
+}
+.lado > .chips,
+.lado > .grade {
+  margin-bottom: 12px;
+}
 .linha {
   display: flex;
   gap: 8px;
   align-items: center;
   padding: 8px 0;
   border-bottom: 1px solid var(--linha);
+}
+.linha.sem-borda {
+  border: 0;
 }
 .linha > :first-child {
   flex: 1;
@@ -692,6 +705,21 @@ dialog li {
   #sinc {
     display: none;
   }
+}
+
+/* Portador e ajustes */
+#p_aplicar {
+  align-self: end;
+}
+#c_rems > * {
+  margin-bottom: 20px;
+}
+#r_estado,
+#c_res {
+  font-weight: 600;
+}
+#c_res {
+  white-space: pre-line;
 }
 
 /* Etiqueta: as medidas são proporcionais à largura, então a prévia é igual à impressão. */
@@ -1145,7 +1173,7 @@ dialog li {
       <div id="religar" class="faixa" hidden>
         <b>Reconecte a pasta da rede.</b> O navegador pede essa confirmação ao abrir. Se aparecer a opção,
         escolha permitir em todas as visitas.
-        <div class="acoes" style="margin-bottom: 0">
+        <div class="acoes">
           <button type="button" class="sim" id="religarbt">Reconectar</button>
         </div>
       </div>
@@ -1153,7 +1181,7 @@ dialog li {
         <b>Falta o remetente neste navegador.</b> Se o setor já usa a pasta da rede, escolha a pasta. Se não,
         carregue o arquivo dos cadastros (termina em .json) ou digite os dados. Só precisa fazer uma vez neste
         computador.
-        <div class="acoes" style="margin-bottom: 0">
+        <div class="acoes">
           <button type="button" class="sim" id="iniciopasta">Escolher pasta da rede</button
           ><button type="button" class="sim" id="irinicio">Escolher arquivo</button
           ><button type="button" id="digitarrem">Digitar o remetente</button>
@@ -1204,17 +1232,17 @@ dialog li {
           </div>
         </div>
         <div class="lado">
-          <div class="chips" id="modos" data-t="envio" style="margin-bottom: 12px">
+          <div class="chips" id="modos" data-t="envio">
             <button type="button" data-modo="etq">Etiqueta</button
             ><button type="button" data-modo="comp">Comprovante de entrega</button>
           </div>
-          <div class="acoes" style="margin-top: 0">
+          <div class="acoes">
             <button class="sim" id="imprimir" type="button">Imprimir</button
             ><button type="button" id="soesta">Só esta</button
             ><button type="button" id="tirar">Remover</button>
           </div>
-          <div class="chips" id="fila" style="margin-bottom: 12px"></div>
-          <div id="op_comp" class="grade" style="margin-bottom: 12px" hidden>
+          <div class="chips" id="fila"></div>
+          <div id="op_comp" class="grade" hidden>
             <label>Empresa de entregas<input id="entregadora" placeholder="opcional" /></label>
             <label class="m">Pedido ou nota<input id="ref" placeholder="opcional" /></label>
             <label class="m"
@@ -1241,7 +1269,7 @@ dialog li {
               <button type="button" id="p_add">Adicionar filial</button
               ><button type="button" id="p_zerar">Zerar quantidades</button>
             </div>
-            <div class="linha" style="border: 0">
+            <div class="linha sem-borda">
               <label
                 >Mesma quantidade para todas<input
                   id="p_todas"
@@ -1249,13 +1277,13 @@ dialog li {
                   min="0"
                   max="999"
                   value="1" /></label
-              ><button type="button" id="p_aplicar" style="align-self: end">Aplicar</button>
+              ><button type="button" id="p_aplicar">Aplicar</button>
             </div>
             <label>Nome da empresa na etiqueta<input id="p_empresa" /></label>
           </div>
         </div>
         <div class="lado">
-          <div class="acoes" style="margin-top: 0">
+          <div class="acoes">
             <button class="sim" id="p_imprimir" type="button">Imprimir</button>
           </div>
           <div class="previa rolar" id="p_previa"></div>
@@ -1287,7 +1315,7 @@ dialog li {
             Escolha a mesma pasta da rede em cada computador. Clientes, filiais e remetentes ficam iguais em
             todos, sem sair da empresa. Quem abre a pasta vê os dados: deixe o acesso só para o setor.
           </p>
-          <p id="r_estado" style="font-weight: 600"></p>
+          <p id="r_estado"></p>
           <div class="acoes">
             <button type="button" class="sim" id="r_escolher"></button
             ><button type="button" id="r_parar">Parar de compartilhar</button>
@@ -1317,7 +1345,7 @@ dialog li {
         <section>
           <h2>Atalhos de envio</h2>
           <div id="c_transp"></div>
-          <form id="c_novat" class="linha" style="border: 0">
+          <form id="c_novat" class="linha sem-borda">
             <input id="c_nomet" placeholder="Nova transportadora" aria-label="Nova transportadora" /><button>
               Adicionar
             </button>
@@ -1376,7 +1404,7 @@ dialog li {
         <li>Clique no quadro abaixo e aperte Ctrl+V. A importação é automática.</li>
       </ol>
       <textarea id="c_cola" rows="5" aria-label="Lista copiada do site"></textarea>
-      <p id="c_res" role="status" style="white-space: pre-line; font-weight: 600"></p>
+      <p id="c_res" role="status"></p>
       <div class="fim">
         <button type="button" id="c_importar">Importar texto do quadro</button
         ><button type="button" class="sim" id="s_fechar">Concluir</button>
@@ -2979,7 +3007,6 @@ function ajustes() {
   $('c_rems').replaceChildren(
     ...Object.entries(dados.rems).map(([k, r]) => {
       const g = el('div', null, 'grade');
-      g.style.marginBottom = '20px';
       g.append(el('b', k == 'pf' ? 'Envios para clientes' : 'Envios para filiais'));
       for (const [c, n, w] of [
         ['nome', 'Nome', ''],

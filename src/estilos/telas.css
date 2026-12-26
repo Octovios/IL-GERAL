@@ -101,3 +101,18 @@
     display: none;
   }
 }
+
+/* Portador e ajustes */
+#p_aplicar {
+  align-self: end;
+}
+#c_rems > * {
+  margin-bottom: 20px;
+}
+#r_estado,
+#c_res {
+  font-weight: 600;
+}
+#c_res {
+  white-space: pre-line;
+}
