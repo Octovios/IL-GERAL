@@ -1,4 +1,9 @@
-*.json
-!src/padrao.json
+node_modules/
+.verificacao/
+
+# Dados de clientes: nunca podem entrar neste repositório público.
 *.pdf
 *.wps
+cadastros-etiquetas-*.json
+etiquetas-pc-*.json
+remetentes-e-filiais.json
